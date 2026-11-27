@@ -39,7 +39,7 @@
 | Pregunta | Quién | Respuesta |
 |---|---|---|
 | ¿Cómo saben que no hay fuga de información (que el modelo no «ve el futuro»)? | Giano | Probamos ocultar todo lo posterior a un día y hora, reconstruimos las variables y comprobamos que son idénticas. Lo hicimos en 9 cortes y no hubo diferencias. |
-| ¿Por qué CatBoost y no LightGBM? | Daniel | No se distinguen estadísticamente. CatBoost tiene 0.7 s menos de error; LightGBM entrena nueve veces más rápido. |
+| ¿Por qué CatBoost y no LightGBM? | Daniel | No se distinguen estadísticamente. Mostramos CatBoost porque fue el mejor en la semana de prueba, aunque en validación fue LightGBM; eso puede inflar su ventaja en menos de un segundo. LightGBM entrena nueve veces más rápido. |
 | ¿Se puede confiar con solo 6 días de prueba? | Giano | Con poco días, los márgenes son anchos (el error está entre 90 y 144 s). Por eso comparamos remuestreando días completos y no afirmamos diferencias menores a 2 s. Lo declaramos como limitación. |
 | ¿Por qué falla el sábado? | Daniel | Tuvimos 3 sábados para entrenar y 1 para probar; además el sábado tiene el retraso medio más alto (+261 s) y más variable. Hacen falta más sábados. |
 | ¿Por qué es tan poco mejor que la regla simple? | Daniel | Porque casi todo lo que se puede predecir está en el horario y el retraso actual, y la regla simple ya los usa. Lo que aportan los modelos es el resto, un 17 %, y además rangos y probabilidades. |

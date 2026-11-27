@@ -140,6 +140,8 @@ El IC 95 % de cada MAE es ancho porque el bootstrap remuestrea **6 días** y el 
 - **CatBoost, LightGBM e HistGB empatan estadísticamente** (diferencias < 1.5 s, no significativas). LightGBM es 9 veces más rápido de entrenar (9 s frente a 76 s). El resto de modelos de árboles sí es peor de forma significativa, y los modelos lineales y las reglas simples mucho peor.
 - *Con solo 6 días de prueba el p mínimo alcanzable por bootstrap es ≈ 0.0002; las diferencias grandes son robustas, las menores de 2 s no se pueden distinguir.*
 
+> **Limitación de la elección del modelo:** en validación el mejor fue LightGBM (117.3 s), luego XGBoost (117.9) y CatBoost (121.8). Se presenta CatBoost como «mejor» por tener el menor MAE en S4. Como los tres empatan estadísticamente, la elección hecha con S4 puede sobreestimar su ventaja en ≲ 1 s; no cambia la conclusión.
+
 ### 6.4 Comparación con el Entregable 2
 | | E2 (LightGBM) | Este trabajo (CatBoost / LightGBM) |
 |---|---|---|

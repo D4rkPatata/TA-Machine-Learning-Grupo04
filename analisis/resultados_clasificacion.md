@@ -36,6 +36,8 @@ Los resultados del test completo son prácticamente idénticos (diferencias ≤ 
 
 **Mejor clasificador directo (elegido por F1 macro en el test limpio y confirmado por log-loss): LightGBM, F1 macro 0.744.**
 
+> **Limitación de la elección del modelo:** en validación el mejor fue XGBoost (F1 macro 0.7399) y LightGBM quedó segundo (0.7368). Se presenta LightGBM por tener el mayor F1 macro en S4. Los modelos de boosting empatan estadísticamente (Holm), así que la elección hecha con S4 puede sobreestimar su ventaja en ≲ 0.003; no cambia la conclusión.
+
 ### 2.1 Lectura estadística (bootstrap por días, 6 días de prueba, corrección de Holm)
 - IC 95 % del F1 macro de LightGBM: [0.688, 0.780] (el intervalo es ancho por tener pocos días, y sobre todo por el sábado).
 - Contra LightGBM, **no se distinguen** XGBoost (p Holm 0.63), HistGB (0.21), CatBoost (0.13) ni el ordinal (0.14). **Sí son peores**: regresión logística (0.003), Extra Trees (0.003), MLP (0.003), Random Forest (0.01).
