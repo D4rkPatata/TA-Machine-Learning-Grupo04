@@ -1,0 +1,724 @@
+
+=== 01_eda_crudo  ===
+=== TIMES: estructura ===
+filas 4707 | nulos 0 | id duplicados 0 | (date,lap,vehicle) duplicados 0
+fechas 2025-01-06 2025-02-01 dias 27 | vehiculos 45
+vueltas por semana {'S1': 1200, 'S2': 1182, 'S3': 1192, 'S4': 1133}
+vueltas por dow {0: 694, 1: 742, 2: 756, 3: 746, 4: 741, 5: 705, 6: 323}
+lap dist {1: 1037, 2: 1016, 3: 995, 4: 949, 5: 588, 6: 108, 7: 12, 8: 2}
+vueltas por vehiculo {'count': 45.0, 'mean': 104.6, 'std': 16.0, 'min': 57.0, '25%': 99.0, '50%': 107.0, '75%': 114.0, 'max': 140.0}
+
+=== Horario programado ===
+plantillas distintas (offsets) 27
+[2989, 701, 635, 234, 31, 12] vueltas en las 6 mas comunes
+duracion programada (min) valores: {161.0: 3077, 147.0: 737, 170.0: 651, 168.0: 242}
+horario programado no monotono: 148 | tiempos reales con retroceso > 10 min: 17
+hora de salida (h) -> vueltas: {4: 104, 5: 306, 6: 386, 7: 343, 8: 313, 9: 316, 10: 318, 11: 320, 12: 293, 13: 286, 14: 308, 15: 312, 16: 315, 17: 303, 18: 268, 19: 197, 20: 19}
+separacion entre salidas programadas consecutivas (min): {'count': 4680.0, 'mean': 5.2, 'std': 1.8, 'min': 0.0, '10%': 4.0, '50%': 5.0, '90%': 7.0, 'max': 30.0}
+
+=== Faltantes (hora real 00:00:00) ===
+pasos faltantes 7746 (9.1%)
+por punto % [6.6, 5.8, 12.2, 6.0, 6.6, 6.9, 6.6, 6.3, 6.5, 6.6, 9.2, 9.1, 9.7, 9.8, 9.2, 9.2, 27.2, 10.9]
+por semana % {'S1': np.float64(9.8), 'S2': np.float64(8.1), 'S3': np.float64(8.7), 'S4': np.float64(10.1)}
+por dow % {0: np.float64(9.3), 1: np.float64(8.5), 2: np.float64(9.5), 3: np.float64(8.6), 4: np.float64(8.2), 5: np.float64(10.6), 6: np.float64(9.8)}
+por vehiculo % (min,mediana,max) 2.6 8.3 19.0 | peores: {40: 15.0, 39: 16.0, 3: 18.0, 30: 19.0}
+vueltas 100% vacias 29 | con >= 9 faltantes 380
+vueltas vacias por vehiculo {3: 4, 28: 3, 11: 2, 14: 2, 37: 2}
+faltante consecutivo (bloques): vueltas donde los faltantes son contiguos al final: 443
+faltante por hora de salida % {4: np.float64(5.5), 5: np.float64(6.2), 6: np.float64(5.1), 7: np.float64(5.1), 8: np.float64(8.0), 9: np.float64(6.7), 10: np.float64(5.9), 11: np.float64(8.2), 12: np.float64(5.5), 13: np.float64(4.7), 14: np.float64(6.2), 15: np.float64(5.8), 16: np.float64(15.4), 17: np.float64(13.0), 18: np.float64(18.7), 19: np.float64(32.0), 20: np.float64(50.3)}
+retraso medio previo cuando el siguiente falta vs no falta: 702.0 73.0
+
+=== Retraso (s) ===
+n observados 76980 | |d|>3600: 156 | |d|>1800: 254 | |d|>600: 6572
+percentiles 0.1/1/5/25/50/75/95/99/99.9: [-1426.0, -931.0, -321.0, -75.0, 19.0, 156.0, 617.0, 1215.0, 27806.0]
+por punto: media/mediana/p5/p95/std (sin atipicos >3600)
+          0      1      2      3      4      5      6      7      8      9      10     11     12      13     14      15     16      17
+media  -55.0 -105.0  -83.0  -10.0  -21.0   68.0   26.0   87.0   52.0   18.0   29.0   49.0   75.0   264.0  137.0   187.0  159.0   174.0
+med    -46.0  -97.0  -84.0  -13.0  -20.0   74.0   33.0  100.0   43.0    8.0   26.0   17.0   33.0   217.0   89.0   118.0  135.0   132.0
+p5    -181.0 -233.0 -213.0 -176.0 -320.0 -537.0 -588.0 -523.0 -427.0 -521.0 -517.0 -363.0 -504.0  -504.0 -582.0  -690.0 -840.0  -798.0
+p95     66.0   14.0   52.0  178.0  235.0  467.0  418.0  493.0  493.0  441.0  403.0  599.0  738.0  1055.0  932.0  1034.0  865.0  1012.0
+std    120.0  115.0   84.0  109.0  164.0  265.0  263.0  274.0  265.0  268.0  266.0  297.0  363.0   418.0  416.0   496.0  445.0   507.0
+atipicos |d|>3600: vueltas afectadas 60 | por vehiculo: {22: 87, 44: 12, 25: 7, 20: 6, 39: 5, 5: 3} | por fecha: {'01-17': 19, '01-06': 13, '01-13': 11, '01-14': 9, '01-08': 8}
+signo de atipicos (+ atraso / - adelanto): 135 21 | por punto: {0: 1, 1: 2, 9: 1, 10: 19, 11: 10, 12: 7, 13: 8, 14: 15, 15: 30, 16: 17, 17: 46}
+atipicos por vuelta: puntos consecutivos con |d|>3600 (mediana): 1.0
+vehiculos con mayor retraso medio (sin atipicos): {22: {'mean': 81.0, 'count': 103}, 5: {'mean': 88.0, 'count': 104}, 15: {'mean': 89.0, 'count': 104}, 32: {'mean': 111.0, 'count': 114}, 1: {'mean': 127.0, 'count': 56}}
+vehiculos con menor retraso medio: {8: {'mean': -41.0, 'count': 86}, 30: {'mean': -4.0, 'count': 110}, 14: {'mean': 3.0, 'count': 124}}
+clases (adel/a tiempo/atras): [0.285, 0.58, 0.136]
+clases por semana: {'S1': [0.295, 0.566, 0.139], 'S2': [0.289, 0.578, 0.134], 'S3': [0.272, 0.579, 0.149], 'S4': [0.283, 0.598, 0.12]}
+retraso medio por semana y punto (k=0,5,10,17):
+       S1     S2     S3     S4
+0   -61.0  -56.0  -50.0  -52.0
+5    90.0   58.0   74.0   50.0
+10   25.0   19.0   52.0   19.0
+17  178.0  164.0  217.0  133.0
+
+eta^2 (varianza del retraso explicada por factor, sobre pasos observados sin atipicos):
+  k      0.086
+  vid    0.008
+  dow    0.088
+  dep_h  0.261
+  lap    0.153
+  date   0.095
+  k*dep_h 0.484
+  k*dep_h*dow 0.709
+corr puntos consecutivos: [np.float64(0.98), np.float64(0.46), np.float64(0.51), np.float64(0.7), np.float64(0.76), np.float64(1.0), np.float64(0.95), np.float64(0.94), np.float64(0.9), np.float64(0.92), np.float64(0.86), np.float64(0.91), np.float64(0.95), np.float64(1.0), np.float64(0.91), np.float64(0.99), np.float64(0.98)]
+corr punto0-punto17: -0.077
+corr retraso del bus anterior (cualquier vehiculo) en el mismo punto [todos, gap<15min, mediana gap min]: {2: (np.float64(0.265), np.float64(0.264), np.float64(5.2)), 8: (np.float64(0.779), np.float64(0.793), np.float64(5.4)), 12: (np.float64(0.787), np.float64(0.789), np.float64(5.4)), 16: (np.float64(0.867), np.float64(0.875), np.float64(5.4))}
+
+=== MONITORING ===
+filas 1630431 | nulos 0 | id dup 0
+duplicados exactos (fecha,hora,vehiculo,posicion): 6690 | (fecha,hora,vehiculo) con posicion distinta: 93
+               count     mean     std     min    0.1%      1%      50%      99%    99.9%      max
+latitude   1630431.0  -13.537   0.011 -13.727 -13.560 -13.555  -13.535  -13.521  -13.520  -13.326
+longitude  1630431.0  -71.939   0.044 -72.224 -71.991 -71.991  -71.951  -71.856  -71.847  -71.751
+speed      1630431.0   24.995  11.458   0.000   0.000   2.000   24.000   54.000   65.000  107.000
+bearing    1630431.0  183.731  98.590   0.000   0.000   9.000  186.000  346.000  357.000  359.000
+lap        1630431.0    2.810   1.489   0.000   0.000   0.000    3.000    6.000    7.000    8.000
+speed==0: % 0.58 | speed>70: 419 | speed>100: 3
+pings fuera de la caja de la ciudad: 115 (0.01%) | por vehiculo: {28: 94, 17: 16, 12: 3, 14: 2}
+lap=0 (fuera de servicio): 47921 | velocidad media lap0 vs resto: 27.1 24.9
+intervalo entre pings (s):  {'count': 1630386.0, 'mean': 73.1, 'std': 1732.1, 'min': 0.0, '1%': 12.0, '5%': 12.0, '50%': 25.0, '95%': 91.0, '99%': 211.0, 'max': 910162.0}
+huecos >5 min: 12028 | >30 min: 3737 | >2 h: 1502
+velocidad implicita km/h p50/p95/p99/p99.9: [20.4, 43.4, 53.4, 1298.9] | saltos >150 km/h: 2872
+corr(velocidad reportada, implicita) con dt<60s: 0.652 | media implicita vs reportada: 23.7 26.1
+pings por hora: {0: 335, 1: 306, 2: 246, 3: 230, 4: 9951, 5: 54148, 6: 89480, 7: 100971, 8: 110535, 9: 110709, 10: 104198, 11: 105136, 12: 106182, 13: 105300, 14: 102590, 15: 103020, 16: 104412, 17: 102196, 18: 99065, 19: 93105, 20: 70882, 21: 41084, 22: 14229, 23: 2121}
+velocidad media por hora: {0: 5.6, 1: 1.2, 2: 0.7, 3: 5.3, 4: 30.9, 5: 29.2, 6: 26.7, 7: 25.4, 8: 25.0, 9: 25.3, 10: 25.2, 11: 25.2, 12: 25.2, 13: 25.2, 14: 25.0, 15: 24.8, 16: 24.7, 17: 24.4, 18: 23.4, 19: 23.1, 20: 23.3, 21: 24.8, 22: 25.5, 23: 22.3}
+pings por fecha (min/mediana/max): [17141.0, 54390.5, 59351.0] | 01-ene: 17141
+vehiculos activos por dia (mediana): 41.0
+direccion (rumbo) -> velocidad media por octante: {0: 20.9, 1: 26.3, 2: 27.6, 3: 18.0, 4: 20.4, 5: 26.3, 6: 26.2, 7: 18.7}
+lap de Monitoring vs Times: vueltas Monitoring (veh,fecha,lap>0): 5382 | Times: 4707
+llaves (vehiculo,fecha,lap) de Times presentes en Monitoring: 99.9 %
+--- 01_eda_crudo: OK (19 s)
+
+=== 02_limpieza  ===
+times_filas_inicial: 4707
+vueltas_horario_desordenado_(corregidas_ordenando): 148
+pasos_sin_registro_00:00:00: 7746
+pasos_con_retroceso_>10min(a NaN): 120
+vueltas_con_retroceso: 30
+cruces_de_medianoche_corregidos: 0
+atipicos_|retraso|>3600s: 36
+vueltas_con_atipicos: 30
+vueltas_100%_sin_dato_(se_eliminan): 36
+times_filas_final: 4671
+pasos_observados_final: 76852
+faltantes_final_%: 8.59
+pings_inicial: 1630431
+pings_tras_duplicados_exactos: 1623741
+pings_tras_duplicados_misma_hora_distinta_pos: 1623648
+pings_fuera_de_la_ciudad: 114
+pings_velocidad>100: 3
+pings_pico_gps(salto>150km/h_de_ida_y_vuelta): 1859
+pings_final: 1621672
+pings_fuera_de_servicio_lap0_(se_marcan): 47918
+--- 02_limpieza: OK (11 s)
+
+=== 03_integracion  ===
+=== Puntos de control (mediana de posiciones de pasos emparejados <=30 s) ===
+         lat       lon  velocidad_mediana  rumbo_mediano  n_pasos  dispersion_m  hora_prog_offset_min  dist_al_anterior_m
+k                                                                                                                        
+0  -13.55521 -71.85682               26.0          304.0     4373      35.78697                   0.0                 NaN
+1  -13.55350 -71.86065               37.0          279.0     4421      49.28341                   2.0           456.51587
+2  -13.54453 -71.88829                9.0          199.0     3444      24.52338                  13.0          3149.26477
+3  -13.52877 -71.93715               34.0          285.0     4399      43.35211                  30.0          5565.04231
+4  -13.52156 -71.96505               26.0          286.0     4273      36.89135                  42.0          3120.93860
+5  -13.52559 -71.98332               18.0          113.0     4328      31.77527                  60.0          2026.00498
+6  -13.52586 -71.98266               21.0          111.0     4356      31.03379                  61.0            77.38889
+7  -13.53587 -71.98037               18.0          160.0     3604      27.61606                  67.0          1140.27907
+8  -13.54416 -71.98213               21.0          167.0     4357      34.27541                  73.0           940.64945
+9  -13.55432 -71.99080               26.0           21.0     4250      40.00115                  83.0          1468.67917
+10 -13.54191 -71.98208               17.0           33.0     4224      31.38307                  92.0          1671.29552
+11 -13.53554 -71.98036               21.0          333.0     4173      31.02810                  96.0           733.00723
+12 -13.52256 -71.98180               10.0          111.0     3599      25.63226                 108.0          1451.88130
+13 -13.52330 -71.97280               22.0          346.0     4178      32.48997                 114.0           976.29332
+14 -13.52257 -71.97137               22.0           97.0     4040      35.05477                 118.0           174.58831
+15 -13.54230 -71.89904               30.0          126.0     4183      41.17923                 146.0          8121.19555
+16 -13.54410 -71.88883               16.0           45.0     3209      27.22048                 149.0          1121.62859
+17 -13.55292 -71.86474               26.0           99.0     4129      35.71945                 160.0          2783.16912
+
+pings asignados a un tramo de vuelta: 80.4% (de ellos con extremo de tramo interpolado: 5.7%)
+pings sin tramo: lap=0: 14.4% de los no asignados son fuera de servicio
+
+vuelta x tramo con >=1 ping: 73819 | con >=5 pings: 59641
+
+=== EDA integrado ===
+R2 velocidad ~ seg: 0.125
+R2 velocidad ~ hour: 0.011
+R2 velocidad ~ vid: 0.002
+R2 velocidad ~ seg*hora*tipo dia: 0.143
+velocidad media por tramo: {0: 29.7, 1: 24.8, 2: 30.1, 3: 26.0, 4: 18.9, 5: 20.9, 6: 20.9, 7: 18.7, 8: 26.3, 9: 25.3, 10: 19.5, 11: 18.5, 12: 21.4, 13: 18.4, 14: 28.8, 15: 28.3, 16: 25.6}
+fraccion lenta (<10km/h) por tramo: {0: 0.039, 1: 0.062, 2: 0.063, 3: 0.086, 4: 0.176, 5: 0.027, 6: 0.089, 7: 0.176, 8: 0.041, 9: 0.059, 10: 0.164, 11: 0.163, 12: 0.128, 13: 0.14, 14: 0.056, 15: 0.065, 16: 0.07}
+tiempo real vs programado por tramo (mediana, min): {0: (np.float64(1.1), np.float64(2.0)), 1: (np.float64(11.0), np.float64(11.0)), 2: (np.float64(18.0), np.float64(17.0)), 3: (np.float64(12.9), np.float64(13.0)), 4: (np.float64(19.9), np.float64(18.0)), 5: (np.float64(0.3), np.float64(1.0)), 6: (np.float64(7.1), np.float64(6.0)), 7: (np.float64(4.8), np.float64(6.0)), 8: (np.float64(9.2), np.float64(10.0)), 9: (np.float64(9.2), np.float64(9.0)), 10: (np.float64(3.7), np.float64(4.0)), 11: (np.float64(12.1), np.float64(12.0)), 12: (np.float64(9.1), np.float64(6.0)), 13: (np.float64(1.7), np.float64(4.0)), 14: (np.float64(28.3), np.float64(28.0)), 15: (np.float64(4.0), np.float64(3.0)), 16: (np.float64(9.8), np.float64(11.0))}
+v_rel (velocidad relativa al tramo) por hora: {4: 1.187, 5: 1.167, 6: 1.068, 7: 1.017, 8: 1.013, 9: 1.003, 10: 1.006, 11: 1.014, 12: 1.022, 13: 1.017, 14: 1.0, 15: 1.001, 16: 0.996, 17: 0.975, 18: 0.944, 19: 0.939, 20: 0.953, 21: 0.988, 22: 1.031}
+v_rel por tipo de dia: {'dom': 1.042, 'lab': 1.003, 'sab': 1.004}
+Spearman con el aumento de retraso en el tramo (dd): {'v_rel': np.float64(-0.416), 'v_mean': np.float64(-0.263), 'f_slow': np.float64(0.252), 'f_stop': np.float64(0.146), 'v_std': np.float64(0.01)}
+Spearman intra-tramo (centrado por tramo): v_mean vs dd: -0.51 | f_slow vs dd: 0.302
+--- 03_integracion: OK (99 s)
+
+=== 04_construir_features  ===
+segmed (S1): [29. 24. 30. 26. 19. 20. 21. 19. 27. 25. 20. 18. 21. 19. 28. 27. 25.]
+muestras: 624,298 | columnas: 61 | tiempo 4s
+por semana: {'S1': 157865, 'S2': 158763, 'S3': 159556, 'S4': 148114} | y atipico: 166
+NaN % por variable:
+k                       0.0
+h                       0.0
+target_pt               0.0
+d_k                     0.0
+d_prev                 11.6
+d_mean                  0.0
+d_std                   0.0
+seg_dev                11.6
+sched_gap_min           0.0
+dep_hour                0.0
+dow                     0.0
+sunday                  0.0
+lap                     0.0
+vid                     0.0
+is_sat                  0.0
+sched_elapsed_min       0.0
+sched_time_j            0.0
+tpl_dur                 0.0
+route_dist_km           0.0
+gap_to_prev_dep_min     0.6
+d_first                 0.0
+d_max                   0.0
+d_min                   0.0
+n_obs                   0.0
+n_missing_before        0.0
+gap_prev               11.6
+trend_per_cp           11.6
+d_k_missing_prev        0.0
+hist_d_j               14.7
+hist_d_k               14.6
+hist_std_j             14.7
+hist_delta             15.0
+dk_minus_histk         14.6
+hist_n_j                0.0
+lead_d_k                0.7
+lead_gap_k              0.7
+lead2_d_k               1.3
+mean5_d_k               0.7
+last_d_target           5.2
+age_target              5.2
+mean3_d_target          5.2
+n_last_target           0.0
+gps_n5                  0.0
+gps_v5                  0.4
+gps_slow5               0.4
+gps_stop5               0.4
+gps_v15                 0.2
+gps_slow15              0.2
+gps_stale               0.1
+v_rel_last_seg         12.1
+v_rel_lap              10.5
+gps_n_lap               0.0
+exp_speed_rem          10.7
+exp_slow_rem           10.7
+exp_speed_min_rem      10.7
+exp_speed_next         18.9
+--- 04_construir_features: OK (7 s)
+
+=== 05_clustering  ===
+pings en servicio: 1,573,718 | para ajuste (1-12 ene): 537,967
+celdas (espacial x sentido x franja x tipo de dia) con >=30 pings: 4,813 | celdas espaciales distintas: 283 | con velocidad libre definida: 290
+
+=== Vista A_absoluta (4,813 celdas, 26s) ===
+     vista        algoritmo  k  silhouette    DB       CH       BIC  tam_min_%
+A_absoluta          K-means  2       0.361 1.014 3567.379       NaN     40.266
+A_absoluta              GMM  2       0.386 0.974 2730.149 32122.462     20.258
+A_absoluta          K-means  3       0.350 0.957 3759.160       NaN     14.752
+A_absoluta              GMM  3       0.205 1.439 2085.020  1976.737     12.466
+A_absoluta          K-means  4       0.282 1.132 3367.612       NaN     10.846
+A_absoluta              GMM  4       0.129 1.709 1656.636  1201.786      6.524
+A_absoluta          K-means  5       0.270 1.103 3150.431       NaN      9.744
+A_absoluta              GMM  5       0.174 1.455 1829.237   184.394      4.259
+A_absoluta          K-means  6       0.266 1.073 2977.538       NaN      6.898
+A_absoluta              GMM  6       0.139 1.414 1658.675  -357.416      3.636
+A_absoluta          K-means  7       0.270 1.090 2864.193       NaN      4.384
+A_absoluta              GMM  7       0.138 1.720 1518.425  -649.498      2.535
+A_absoluta          K-means  8       0.270 1.064 2751.573       NaN      2.867
+A_absoluta              GMM  8      -0.035 2.109  870.652   346.975      2.244
+A_absoluta          K-means  9       0.268 1.057 2685.699       NaN      1.766
+A_absoluta              GMM  9       0.097 1.752 1227.506 -1037.882      2.265
+A_absoluta          K-means 10       0.282 1.045 2622.300       NaN      1.704
+A_absoluta              GMM 10       0.143 1.377 1411.958 -1299.199      2.285
+A_absoluta  HDBSCAN(mcs=30)  2       0.288 1.167 1212.321       NaN     45.543
+A_absoluta  HDBSCAN(mcs=60)  2       0.330 1.036  932.604       NaN     60.066
+A_absoluta HDBSCAN(mcs=120)  2       0.390 0.882  892.178       NaN     68.107
+A_absoluta             Ward  3       0.300 1.020 3049.574       NaN      8.435
+A_absoluta             Ward  4       0.216 1.227 2660.140       NaN      8.435
+A_absoluta             Ward  5       0.195 1.342 2452.777       NaN      8.435
+A_absoluta             Ward  6       0.202 1.253 2356.724       NaN      4.633
+A_absoluta   K-means+PCA(3)  2       0.369 0.993 3688.836       NaN     40.162
+A_absoluta   K-means+PCA(3)  3       0.360 0.930 3938.758       NaN     15.375
+A_absoluta   K-means+PCA(3)  4       0.292 1.100 3551.925       NaN     10.950
+A_absoluta   K-means+PCA(3)  5       0.282 1.071 3350.063       NaN      9.703
+A_absoluta   K-means+PCA(3)  6       0.280 1.038 3192.421       NaN      5.859
+A_absoluta   K-means+PCA(3)  7       0.284 1.052 3089.107       NaN      4.363
+A_absoluta   K-means+PCA(3)  8       0.283 1.024 2979.444       NaN      2.826
+
+=== Vista B_relativa (4,813 celdas, 25s) ===
+     vista       algoritmo  k  silhouette    DB       CH       BIC  tam_min_%
+B_relativa         K-means  2       0.368 1.078 2930.074       NaN     30.895
+B_relativa             GMM  2       0.408 1.291 1691.286 42897.520     16.393
+B_relativa         K-means  3       0.279 1.192 2541.990       NaN     13.256
+B_relativa             GMM  3       0.180 1.572 1543.210 13039.649     11.822
+B_relativa         K-means  4       0.276 1.146 2241.692       NaN     11.947
+B_relativa             GMM  4       0.117 1.851 1181.836 12519.964      3.989
+B_relativa         K-means  5       0.249 1.177 2074.060       NaN      5.070
+B_relativa             GMM  5       0.112 1.766 1038.757 12245.730      2.909
+B_relativa         K-means  6       0.239 1.250 1913.632       NaN      3.324
+B_relativa             GMM  6       0.055 1.961  875.271 12316.782      2.244
+B_relativa         K-means  7       0.218 1.226 1825.429       NaN      2.888
+B_relativa             GMM  7       0.012 1.975  838.078 12258.669      1.517
+B_relativa         K-means  8       0.227 1.220 1726.758       NaN      2.452
+B_relativa             GMM  8       0.018 2.210  776.003 11877.169      1.600
+B_relativa         K-means  9       0.220 1.197 1653.381       NaN      2.223
+B_relativa             GMM  9       0.016 2.224  762.697 11913.239      1.226
+B_relativa         K-means 10       0.227 1.138 1597.737       NaN      1.558
+B_relativa             GMM 10       0.097 1.949  889.129 11770.313      1.392
+B_relativa HDBSCAN(mcs=30)  2       0.236 1.263  526.813       NaN     63.245
+B_relativa HDBSCAN(mcs=60)  2       0.272 1.034  324.795       NaN     75.774
+B_relativa            Ward  3       0.234 1.299 2253.931       NaN     13.193
+B_relativa            Ward  4       0.182 1.540 1866.031       NaN     13.193
+B_relativa            Ward  5       0.157 1.452 1637.364       NaN      3.407
+B_relativa            Ward  6       0.160 1.420 1530.636       NaN      2.202
+B_relativa  K-means+PCA(3)  2       0.389 1.013 3179.384       NaN     30.023
+B_relativa  K-means+PCA(3)  3       0.299 1.128 2791.985       NaN     13.671
+B_relativa  K-means+PCA(3)  4       0.299 1.072 2504.969       NaN     12.009
+B_relativa  K-means+PCA(3)  5       0.272 1.106 2351.902       NaN      5.901
+B_relativa  K-means+PCA(3)  6       0.267 1.161 2195.620       NaN      3.366
+B_relativa  K-means+PCA(3)  7       0.249 1.122 2122.016       NaN      2.659
+B_relativa  K-means+PCA(3)  8       0.254 1.097 2031.855       NaN      2.597
+
+=== Estabilidad (K-means): ARI entre ajustes bootstrap (80 %) ===
+  A_absoluta k=2: ARI 0.962 +- 0.038
+  A_absoluta k=3: ARI 0.940 +- 0.045
+  A_absoluta k=4: ARI 0.814 +- 0.110
+  A_absoluta k=5: ARI 0.845 +- 0.126
+  A_absoluta k=6: ARI 0.765 +- 0.095
+  A_absoluta k=7: ARI 0.832 +- 0.130
+  A_absoluta k=8: ARI 0.710 +- 0.127
+  B_relativa k=2: ARI 0.956 +- 0.029
+  B_relativa k=3: ARI 0.950 +- 0.038
+  B_relativa k=4: ARI 0.910 +- 0.052
+  B_relativa k=5: ARI 0.896 +- 0.057
+  B_relativa k=6: ARI 0.587 +- 0.252
+  B_relativa k=7: ARI 0.766 +- 0.084
+  B_relativa k=8: ARI 0.725 +- 0.105
+
+=== Estabilidad entre periodos (celdas presentes en ambos) ===
+  A_absoluta k=3: ARI(ajuste 1-12 vs ajuste 13-26)=0.593 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.946 | celdas comunes 4,684
+  A_absoluta k=4: ARI(ajuste 1-12 vs ajuste 13-26)=0.425 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.868 | celdas comunes 4,684
+  A_absoluta k=5: ARI(ajuste 1-12 vs ajuste 13-26)=0.352 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.673 | celdas comunes 4,684
+  B_relativa k=3: ARI(ajuste 1-12 vs ajuste 13-26)=0.362 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.955 | celdas comunes 4,684
+  B_relativa k=4: ARI(ajuste 1-12 vs ajuste 13-26)=0.328 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.784 | celdas comunes 4,684
+  B_relativa k=5: ARI(ajuste 1-12 vs ajuste 13-26)=0.294 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.869 | celdas comunes 4,684
+
+Candidatos K-means/GMM k=3..6:
+     vista algoritmo  k  silhouette    DB       CH       BIC  tam_min_%   ARI
+A_absoluta   K-means  3       0.350 0.957 3759.160       NaN     14.752 0.940
+A_absoluta       GMM  3       0.205 1.439 2085.020  1976.737     12.466   NaN
+A_absoluta   K-means  4       0.282 1.132 3367.612       NaN     10.846 0.814
+A_absoluta       GMM  4       0.129 1.709 1656.636  1201.786      6.524   NaN
+A_absoluta   K-means  5       0.270 1.103 3150.431       NaN      9.744 0.845
+A_absoluta       GMM  5       0.174 1.455 1829.237   184.394      4.259   NaN
+A_absoluta   K-means  6       0.266 1.073 2977.538       NaN      6.898 0.765
+A_absoluta       GMM  6       0.139 1.414 1658.675  -357.416      3.636   NaN
+B_relativa   K-means  3       0.279 1.192 2541.990       NaN     13.256 0.950
+B_relativa       GMM  3       0.180 1.572 1543.210 13039.649     11.822   NaN
+B_relativa   K-means  4       0.276 1.146 2241.692       NaN     11.947 0.910
+B_relativa       GMM  4       0.117 1.851 1181.836 12519.964      3.989   NaN
+B_relativa   K-means  5       0.249 1.177 2074.060       NaN      5.070 0.896
+B_relativa       GMM  5       0.112 1.766 1038.757 12245.730      2.909   NaN
+B_relativa   K-means  6       0.239 1.250 1913.632       NaN      3.324 0.587
+B_relativa       GMM  6       0.055 1.961  875.271 12316.782      2.244   NaN
+
+Seleccion: vista B_relativa, K-means, k=4 (puntaje compuesto silhouette - DB + estabilidad)
+
+Perfil de los regimenes (0 = mas congestionado):
+         celdas   pings  vel_mediana  vel_rel   p10   p90     cv  f_lento5         nombre
+regimen                                                                                  
+0           575   62688         14.0    0.600   5.4  24.3  0.505     0.095  congestionado
+1          1983  234244         24.0    0.722  12.0  35.0  0.365     0.013   intermedio 1
+2          1597  149727         29.0    0.805  19.3  37.8  0.262     0.002   intermedio 2
+3           658   45397         28.0    0.840  15.6  40.5  0.341     0.009         fluido
+
+distribucion de regimen por franja (filas = franja 2 h desde las 4 h) y tipo de dia:
+regimen      0      1      2      3
+band                               
+0        0.069  0.092  0.241  0.598
+1        0.092  0.294  0.377  0.236
+2        0.090  0.378  0.357  0.175
+3        0.124  0.396  0.326  0.155
+4        0.114  0.381  0.369  0.137
+5        0.121  0.441  0.360  0.078
+6        0.120  0.433  0.339  0.108
+7        0.166  0.570  0.255  0.009
+8        0.164  0.558  0.266  0.011
+regimen      0      1      2      3
+dt                                 
+0        0.127  0.444  0.357  0.071
+1        0.128  0.386  0.315  0.171
+2        0.089  0.379  0.301  0.231
+
+pings con regimen asignado: 92.7% (cobertura de celdas con >=30 pings en el periodo de ajuste)
+fraccion de pings en regimen congestionado por tramo (periodo de ajuste): {0: 0.013, 1: 0.044, 2: 0.102, 3: 0.19, 4: 0.243, 5: 0.023, 6: 0.059, 7: 0.34, 8: 0.025, 9: 0.052, 10: 0.317, 11: 0.163, 12: 0.199, 13: 0.041, 14: 0.057, 15: 0.106, 16: 0.148}
+
+Validacion externa (S2-S3, centrado por tramo): {'n': 28148, 'spearman_rank_vs_dd_centrado': -0.25841716495063416, 'spearman_hi_vs_dd_centrado': 0.25128614421693557, 'spearman_vel_vs_dd_centrado': -0.5129445462278188}
+aumento de retraso por quintil de congestion (0 = menos congestion...): {Interval(-0.343, -0.0556, closed='right'): {'mean': 55.3, 'count': 5810}, Interval(-0.0556, -0.0152, closed='right'): {'mean': 29.0, 'count': 5648}, Interval(-0.0152, 0.0214, closed='right'): {'mean': 17.1, 'count': 5478}, Interval(0.0214, 0.107, closed='right'): {'mean': 7.1, 'count': 5582}, Interval(0.107, 0.667, closed='right'): {'mean': -40.6, 'count': 5630}}
+R2 del aumento de retraso: solo velocidad 0.230 | velocidad + regimen 0.240 (aporte del regimen +0.0099)
+
+Vista complementaria vuelta x tramo (S1) K-means:
+ k  silhouette    DB       CH
+ 2       0.311 1.278 7623.162
+ 3       0.333 1.056 8261.320
+ 4       0.300 1.119 7544.370
+ 5       0.295 1.094 7045.040
+ 6       0.300 1.108 6852.213
+ 7       0.281 1.104 6756.442
+ 8       0.275 1.097 6423.535
+CLUSTERING OK
+--- 05_clustering: OK (107 s)
+
+=== 06_features_regimen  ===
+muestras 77560 | NaN % regimen: {'reg_rank5': 0.8, 'reg_hi5': 0.8, 'reg_hi_next': 10.4, 'reg_hi_rem': 1.2, 'reg_hi_max_rem': 1.2, 'reg_rank_rem': 1.2}
+--- 06_features_regimen: OK (7 s)
+
+=== 07_chequeos_antifuga  ===
+F1 {'train': 19276, 'eval': 19591, 'train_max_fecha': '2025-01-12', 'eval_min_fecha': '2025-01-13', 'atipicos_eval': 6}
+F2 {'train': 38861, 'eval': 20314, 'train_max_fecha': '2025-01-19', 'eval_min_fecha': '2025-01-20', 'atipicos_eval': 0}
+FINAL {'train': 59175, 'eval': 18379, 'train_max_fecha': '2025-01-26', 'eval_min_fecha': '2025-01-27', 'atipicos_eval': 6}
+{'dia': '2025-01-15', 'corte_h': 9, 'filas_comparadas': 212792, 'filas_del_dia_cortado': 5040, 'variables_con_diferencias': {}}
+{'dia': '2025-01-15', 'corte_h': 13, 'filas_comparadas': 219434, 'filas_del_dia_cortado': 11682, 'variables_con_diferencias': {}}
+{'dia': '2025-01-15', 'corte_h': 17, 'filas_comparadas': 225495, 'filas_del_dia_cortado': 17743, 'variables_con_diferencias': {}}
+{'dia': '2025-01-22', 'corte_h': 9, 'filas_comparadas': 365530, 'filas_del_dia_cortado': 4759, 'variables_con_diferencias': {}}
+{'dia': '2025-01-22', 'corte_h': 13, 'filas_comparadas': 373012, 'filas_del_dia_cortado': 12241, 'variables_con_diferencias': {}}
+{'dia': '2025-01-22', 'corte_h': 17, 'filas_comparadas': 380275, 'filas_del_dia_cortado': 19504, 'variables_con_diferencias': {}}
+{'dia': '2025-01-29', 'corte_h': 9, 'filas_comparadas': 530532, 'filas_del_dia_cortado': 4841, 'variables_con_diferencias': {}}
+{'dia': '2025-01-29', 'corte_h': 13, 'filas_comparadas': 537377, 'filas_del_dia_cortado': 11686, 'variables_con_diferencias': {}}
+{'dia': '2025-01-29', 'corte_h': 17, 'filas_comparadas': 544049, 'filas_del_dia_cortado': 18358, 'variables_con_diferencias': {}}
+top |spearman| con y: [('hist_d_j', 0.71), ('mean3_d_target', 0.593), ('hist_delta', 0.559), ('last_d_target', 0.547), ('sched_time_j', 0.472), ('dep_hour', 0.44), ('d_k', 0.409), ('n_last_target', 0.396), ('lap', 0.389), ('d_prev', 0.365)]
+TODOS LOS CHEQUEOS PASARON
+--- 07_chequeos_antifuga: OK (64 s)
+
+=== 08_regresion_variables  ===
+== Baselines (MAE s en validacion limpia) ==
+  Media historica (E2)                       F1=181.9 F2=194.3 media=188.1
+  Persistencia                               F1=207.8 F2=227.4 media=217.6
+  Historia solo-pasado (hist_d_j)            F1=160.4 F2=157.6 media=159.0
+  Persistencia + delta historico             F1=151.2 F2=134.7 media=143.0
+  Ultimo retraso conocido en destino         F1=217.7 F2=224.4 media=221.0
+  Prom. 0.5*persistencia + 0.5*hist          F1=163.3 F2=170.2 media=166.8
+
+== Seleccion de variables por grupo (LightGBM por defecto) ==
+  base_E2 (replica E2): {'F1': 142.04429848024336, 'F2': 130.29421225145077, 'mean': 136.16925536584705}
+    + calendario     -> 137.22 (F1 138.5, F2 135.9)
+    + lap_hist       -> 138.46 (F1 142.9, F2 134.0)
+    + hist_pasado    -> 135.86 (F1 145.8, F2 125.9)
+    + bus_anterior   -> 131.94 (F1 134.1, F2 129.8)
+    + gps            -> 134.08 (F1 140.0, F2 128.2)
+    + exp_velocidad  -> 131.38 (F1 139.4, F2 123.4)
+  -> agrega 'exp_velocidad': MAE medio 131.38
+    + calendario     -> 133.15 (F1 137.4, F2 128.9)
+    + lap_hist       -> 135.03 (F1 143.5, F2 126.6)
+    + hist_pasado    -> 135.86 (F1 144.8, F2 126.9)
+    + bus_anterior   -> 130.74 (F1 134.5, F2 127.0)
+    + gps            -> 131.46 (F1 140.1, F2 122.8)
+  -> agrega 'bus_anterior': MAE medio 130.74
+    + calendario     -> 133.07 (F1 137.5, F2 128.6)
+    + lap_hist       -> 132.26 (F1 135.7, F2 128.8)
+    + hist_pasado    -> 131.93 (F1 137.2, F2 126.6)
+    + gps            -> 130.17 (F1 132.8, F2 127.6)
+  -> agrega 'gps': MAE medio 130.17
+    + calendario     -> 132.26 (F1 134.2, F2 130.3)
+    + lap_hist       -> 130.99 (F1 134.8, F2 127.2)
+    + hist_pasado    -> 132.40 (F1 136.7, F2 128.1)
+  parada: mejor candidato 'lap_hist' mejora -0.82 s (<0.3)
+
+== Leave-one-group-out desde TODAS las variables ==
+  todas: 132.76
+  sin base_E2       : 140.65 (delta +7.89)
+  sin calendario    : 132.31 (delta -0.45)
+  sin lap_hist      : 131.92 (delta -0.84)
+  sin hist_pasado   : 133.38 (delta +0.62)
+  sin bus_anterior  : 137.33 (delta +4.57)
+  sin gps           : 134.72 (delta +1.96)
+  sin exp_velocidad : 132.79 (delta +0.03)
+
+Grupos elegidos: ['base_E2', 'exp_velocidad', 'bus_anterior', 'gps'] -> 130.17  vs TODAS 132.76
+  sin vid: 129.56
+  con vid: 130.17
+  se descarta 'vid'
+
+== Poda por variable (permutacion en F2) ==
+  dep_hour               +104.24
+  target_pt              +43.88
+  dow                    +30.02
+  mean3_d_target         +19.15
+  d_k                    +8.20
+  sched_gap_min          +3.36
+  exp_slow_rem           +1.88
+  n_last_target          +1.82
+  last_d_target          +1.56
+  d_mean                 +1.24
+  lap                    +1.08
+  exp_speed_min_rem      +1.03
+  d_std                  +0.99
+  exp_speed_rem          +0.81
+  lead_gap_k             +0.46
+  age_target             +0.32
+  d_prev                 +0.23
+  lead_d_k               +0.19
+  sunday                 +0.16
+  h                      +0.14
+  gps_v5                 +0.14
+  seg_dev                +0.12
+  k                      +0.12
+  v_rel_last_seg         +0.06
+  gps_stop5              +0.06
+  gps_v15                +0.05
+  exp_speed_next         +0.05
+  gps_slow15             +0.03
+  gps_slow5              -0.00
+  lead2_d_k              -0.01
+  gps_n_lap              -0.02
+  gps_stale              -0.11
+  v_rel_lap              -0.11
+  mean5_d_k              -0.16
+  gps_n5                 -0.27
+
+variables debiles (<0.15 s): ['h', 'gps_v5', 'seg_dev', 'k', 'v_rel_last_seg', 'gps_stop5', 'gps_v15', 'exp_speed_next', 'gps_slow15', 'gps_slow5', 'lead2_d_k', 'gps_n_lap', 'gps_stale', 'v_rel_lap', 'mean5_d_k', 'gps_n5']
+  antes 129.56 (35 vars) | despues 130.53 (19 vars)
+VARIABLES FINALES (35): ['k', 'h', 'target_pt', 'd_k', 'd_prev', 'd_mean', 'd_std', 'seg_dev', 'sched_gap_min', 'dep_hour', 'dow', 'sunday', 'lap', 'exp_speed_rem', 'exp_slow_rem', 'exp_speed_min_rem', 'exp_speed_next', 'lead_d_k', 'lead_gap_k', 'lead2_d_k', 'mean5_d_k', 'last_d_target', 'age_target', 'mean3_d_target', 'n_last_target', 'gps_n5', 'gps_v5', 'gps_slow5', 'gps_stop5', 'gps_v15', 'gps_slow15', 'gps_stale', 'v_rel_last_seg', 'v_rel_lap', 'gps_n_lap']
+
+== Funcion de perdida (LightGBM, variables finales) ==
+  L2 (MSE)     MAE medio 129.56 (F1 130.5, F2 128.6)
+  L1 (MAE)     MAE medio 128.03 (F1 130.0, F2 126.1)
+  Huber a=60   MAE medio 128.09 (F1 129.8, F2 126.4)
+  Huber a=150  MAE medio 128.61 (F1 130.7, F2 126.6)
+  Fair         MAE medio 128.39 (F1 129.0, F2 127.8)
+  mejor perdida: L1 (MAE)
+
+== Familias de modelos (por defecto, variables finales) ==
+  Ridge          MAE F2 159.6 | entrenar 0.2s sobre 38,861 filas | predecir 1.2 us/muestra
+  Random Forest  MAE F2 128.1 | entrenar 9.2s sobre 38,861 filas | predecir 5.0 us/muestra
+  Extra Trees    MAE F2 128.6 | entrenar 3.7s sobre 38,861 filas | predecir 5.7 us/muestra
+  HistGB         MAE F2 129.4 | entrenar 5.5s sobre 38,861 filas | predecir 8.5 us/muestra
+  LightGBM       MAE F2 126.1 | entrenar 2.1s sobre 38,861 filas | predecir 8.4 us/muestra
+  XGBoost        MAE F2 128.9 | entrenar 5.7s sobre 38,861 filas | predecir 6.7 us/muestra
+  CatBoost       MAE F2 125.3 | entrenar 16.1s sobre 38,861 filas | predecir 1.0 us/muestra
+  MLP            MAE F2 135.6 | entrenar 14.2s sobre 38,861 filas | predecir 1.7 us/muestra
+FASE 1 OK
+--- 08_regresion_variables: OK (215 s)
+
+=== 09_regresion_objetivo  ===
+objetivo = y - base[none          ]: MAE F1 130.0 F2 126.1 media 128.03
+objetivo = y - base[persist_delta ]: MAE F1 139.8 F2 126.9 media 133.39
+objetivo = y - base[hist          ]: MAE F1 149.7 F2 140.9 media 145.27
+objetivo = y - base[ols_h         ]: MAE F1 133.6 F2 127.4 media 130.51
+mejor: none
+--- 09_regresion_objetivo: OK (22 s)
+
+=== 10_regresion_ajuste_y_final  ===
+variables finales: 35 ['k', 'h', 'target_pt', 'd_k', 'd_prev', 'd_mean', 'd_std', 'seg_dev', 'sched_gap_min', 'dep_hour', 'dow', 'sunday', 'lap', 'exp_speed_rem', 'exp_slow_rem', 'exp_speed_min_rem', 'exp_speed_next', 'lead_d_k', 'lead_gap_k', 'lead2_d_k', 'mean5_d_k', 'last_d_target', 'age_target', 'mean3_d_target', 'n_last_target', 'gps_n5', 'gps_v5', 'gps_slow5', 'gps_stop5', 'gps_v15', 'gps_slow15', 'gps_stale', 'v_rel_last_seg', 'v_rel_lap', 'gps_n_lap'] | perdida base: L1 (MAE) | presupuesto por modelo (s): 20.0
+[tuning] Ridge          mejor MAE validacion 161.14 | 48 configuraciones en 20s | | objetivo=none | {'alpha': 1448.900595904057}
+[tuning] Random Forest  mejor MAE validacion 148.76 | 3 configuraciones en 32s | | objetivo=none | {'n': 156, 'depth': 29, 'leaf': 75, 'mf': 0.7190609389379257}
+[tuning] Extra Trees    mejor MAE validacion 137.17 | 7 configuraciones en 21s | | objetivo=none | {'n': 190, 'depth': 24, 'leaf': 6, 'mf': 0.978936896513396}
+[tuning] HistGB         mejor MAE validacion 127.52 | 2 configuraciones en 25s | | objetivo=none | {'loss': 'absolute_error', 'lr': 0.10790061933340454, 'n': 499, 'leaves': 52, 'mcs': 48, 'l2': 0.0017073967431528124}
+[tuning] LightGBM       mejor MAE validacion 125.60 | 4 configuraciones en 21s | | objetivo=none | {'objective': 'regression', 'alpha': 69.3447215765494, 'lr': 0.02279379523765072, 'n': 515, 'leaves': 119, 'mcs': 101, 'subsample': 0.8059264473611898, 'colsample': 0.4836963163912251, 'l2': 0.02032202659636255, 'l1': 0.022654864504851786}
+[tuning] XGBoost        mejor MAE validacion 130.61 | 3 configuraciones en 23s | | objetivo=none | {'objective': 'reg:absoluteerror', 'lr': 0.06681790353582674, 'n': 278, 'depth': 5, 'mcw': 6, 'subsample': 0.9330880728874675, 'colsample': 0.7606690070459252, 'l2': 1.4795402621214657}
+[tuning] CatBoost       mejor MAE validacion 133.13 | 2 configuraciones en 58s | | objetivo=none | {'loss': 'MAE', 'lr': 0.09340308327072934, 'n': 393, 'depth': 5, 'l2': 2.1035886311957896}
+[tuning] MLP            mejor MAE validacion 166.21 | 5 configuraciones en 23s | | objetivo=none | {'hl': (256, 128, 64), 'alpha': 3.0771802712506896e-06, 'lr': 0.0009382059110341113, 'bs': 512, 'epochs': 15}
+
+===== EVALUACION FINAL EN S4 =====
+train 59,175 (S1-S3, sin atipicos) | test completo 18,379 | test limpio 18,373 | atipicos 6
+  Ridge          entrenado en 0.3s | inferencia 1.4 us/muestra | MAE limpio 149.8
+  Random Forest  entrenado en 20.5s | inferencia 6.0 us/muestra | MAE limpio 119.0
+  Extra Trees    entrenado en 14.2s | inferencia 7.6 us/muestra | MAE limpio 116.8
+  HistGB         entrenado en 10.1s | inferencia 8.8 us/muestra | MAE limpio 120.6
+  LightGBM       entrenado en 6.5s | inferencia 21.6 us/muestra | MAE limpio 117.1
+  XGBoost        entrenado en 2.4s | inferencia 2.5 us/muestra | MAE limpio 117.9
+  CatBoost       entrenado en 5.2s | inferencia 0.7 us/muestra | MAE limpio 118.4
+  MLP            entrenado en 36.1s | inferencia 3.0 us/muestra | MAE limpio 127.7
+
+--- Test limpio (n=18,373) ---
+                                Modelo     MAE    RMSE    R2   MedAE  Sesgo    p60   p120             IC95_MAE_dias  t_entren_s  t_pred_us
+0                          Extra Trees  116.78  170.29  0.78   84.83  12.29  38.26  64.52    [94.931165, 154.90053]       14.22       7.63
+1                             LightGBM  117.14  170.01  0.78   84.09  12.83  38.67  63.75   [94.603249, 152.980772]        6.52      21.61
+2                              XGBoost  117.86  173.60  0.77   84.18   9.46  37.79  63.85   [94.897451, 158.033579]        2.35       2.51
+3                             CatBoost  118.37  171.97  0.77   84.88   2.42  38.12  63.24    [95.44303, 156.278617]        5.22       0.68
+4                        Random Forest  118.97  167.83  0.78   88.27   9.78  36.03  62.61   [97.704803, 154.489184]       20.52       5.95
+5                               HistGB  120.58  178.32  0.76   85.73   9.45  37.70  63.39   [96.914854, 159.987721]       10.07       8.76
+6       Persistencia + delta historico  126.80  182.29  0.74   89.59   7.75  36.41  61.63  [115.000467, 146.154514]        0.00       0.00
+7                                  MLP  127.69  180.73  0.75   93.63  13.22  34.63  59.99  [110.241879, 156.104695]       36.13       3.01
+8                                Ridge  149.76  207.15  0.67  112.33   1.78  28.84  53.01  [132.066695, 179.671042]        0.32       1.39
+9                 Media historica (E2)  184.65  268.06  0.45  124.57  20.53  24.86  48.63  [145.893868, 249.726875]        0.00       0.00
+10                        Persistencia  195.05  295.01  0.33  126.00 -85.56  26.99  48.35   [157.480654, 273.41446]        0.00       0.00
+11  Ultimo retraso conocido en destino  204.11  299.75  0.31  132.00 -80.08  25.61  47.06  [183.494742, 232.636087]        0.00       0.00
+
+--- Test completo (n=18,379) ---
+                                Modelo     MAE    RMSE    R2   MedAE  Sesgo    p60   p120             IC95_MAE_dias  t_entren_s  t_pred_us
+0                          Extra Trees  118.85  207.39  0.70   84.85  11.93  38.25  64.50   [94.931165, 155.470009]       14.22       7.63
+1                             LightGBM  119.21  207.05  0.70   84.13  12.49  38.65  63.72   [94.603249, 154.648708]        6.52      21.61
+2                              XGBoost  119.93  210.06  0.69   84.22   9.11  37.78  63.83   [94.918687, 159.865305]        2.35       2.51
+3                             CatBoost  120.44  208.75  0.70   84.92   2.06  38.11  63.22   [96.599894, 157.916927]        5.22       0.68
+4                        Random Forest  121.03  205.03  0.71   88.32   9.46  36.01  62.59    [97.704803, 154.91134]       20.52       5.95
+5                               HistGB  122.65  214.02  0.68   85.78   9.09  37.69  63.37   [96.914854, 162.264716]       10.07       8.76
+6       Persistencia + delta historico  128.87  217.17  0.67   89.61   7.46  36.40  61.61    [115.897121, 147.6006]        0.00       0.00
+7                                  MLP  129.77  216.32  0.67   93.64  12.88  34.62  59.97  [110.241879, 157.691719]       36.13       3.01
+8                                Ridge  151.81  237.64  0.61  112.39   1.61  28.83  53.00  [132.066695, 181.586566]        0.32       1.39
+9                 Media historica (E2)  186.71  292.92  0.40  124.57  20.22  24.85  48.61  [147.769251, 252.062707]        0.00       0.00
+10                        Persistencia  197.09  317.13  0.30  126.00 -85.59  26.98  48.34  [160.323036, 274.958318]        0.00       0.00
+11  Ultimo retraso conocido en destino  206.16  322.14  0.28  132.00 -80.34  25.61  47.04  [188.047304, 234.880232]        0.00       0.00
+
+MEJOR MODELO (test limpio): Extra Trees
+
+Diferencia de MAE (modelo - mejor), IC95 por dias, p y p ajustado (Holm):
+  Media historica (E2)                   +68.1  [+42.5, +98.3]  p=0.0002  p_holm=0.0022
+  Persistencia                           +78.8  [+50.1, +123.3]  p=0.0002  p_holm=0.0022
+  Persistencia + delta historico          +9.7  [-10.0, +23.9]  p=0.2744  p_holm=1.0000
+  Ultimo retraso conocido en destino     +87.4  [+67.2, +106.5]  p=0.0002  p_holm=0.0022
+  Ridge                                  +32.9  [+24.4, +40.6]  p=0.0002  p_holm=0.0022
+  Random Forest                           +2.2  [-0.6, +4.4]  p=0.1160  p_holm=0.5800
+  HistGB                                  +3.8  [+1.0, +6.8]  p=0.0076  p_holm=0.0532
+  LightGBM                                +0.4  [-3.0, +3.9]  p=0.8408  p_holm=1.0000
+  XGBoost                                 +1.1  [-1.1, +3.9]  p=0.3828  p_holm=1.0000
+  CatBoost                                +1.6  [-1.2, +4.2]  p=0.2736  p_holm=1.0000
+  MLP                                    +10.8  [+1.4, +18.1]  p=0.0328  p_holm=0.1968
+MAE por horizonte: {1: 70.0, 2: 87.0, 3: 99.0, 4: 109.0, 5: 118.0, 6: 122.0, 7: 127.0, 8: 131.0, 9: 134.0, 10: 139.0, 11: 145.0, 12: 151.0, 13: 154.0, 14: 161.0, 15: 170.0, 16: 164.0, 17: 165.0}
+MAE por punto_objetivo: {1: 19.0, 2: 44.0, 3: 58.0, 4: 61.0, 5: 93.0, 6: 87.0, 7: 95.0, 8: 94.0, 9: 79.0, 10: 84.0, 11: 108.0, 12: 132.0, 13: 121.0, 14: 121.0, 15: 163.0, 16: 147.0, 17: 159.0}
+MAE por franja_salida_h: {4: 153.0, 6: 125.0, 8: 92.0, 10: 103.0, 12: 95.0, 14: 109.0, 16: 133.0, 18: 147.0}
+MAE por dia_semana: {0: 92.0, 1: 103.0, 2: 91.0, 3: 98.0, 4: 122.0, 5: 219.0}
+MAE por vehiculo: min 39 / mediana 103 / max 287
+MAE por n_vuelta: {1: 144.0, 2: 93.0, 3: 105.0, 4: 107.0, 5: 153.0, 6: 108.0}
+
+===== Intervalos de prediccion (cuantiles 5 % y 95 %, nominal 90 %) =====
+  cuantiles crudos: cobertura 76.3% | ancho medio 335s
+  CQR (calibrado en S3): cobertura 92.1% | ancho medio 517s | ajuste q=104.5s
+  cobertura CQR por horizonte: {1: 0.972, 4: 0.922, 8: 0.908, 12: 0.897, 17: 0.927}
+  cobertura por punto objetivo: {2: 1.0, 5: 0.96, 8: 0.94, 11: 0.89, 14: 0.89, 17: 0.9}
+FASE 2 OK
+--- 10_regresion_ajuste_y_final: OK (351 s)
+
+=== 11_clasificacion  ===
+== Variables (LightGBM por defecto, F1 macro medio en validacion) ==
+  TODAS (56): F1 0.7104 logloss 0.9155
+  variables de regresion (35): F1 0.7111 logloss 0.7967
+  sin calendario    : F1 0.7007 (delta -0.0097) logloss 0.8995
+  sin lap_hist      : F1 0.7093 (delta -0.0011) logloss 0.8862
+  sin hist_pasado   : F1 0.7064 (delta -0.0040) logloss 0.8678
+  sin bus_anterior  : F1 0.7011 (delta -0.0092) logloss 0.9768
+  sin gps           : F1 0.7107 (delta +0.0003) logloss 0.9280
+     -> se descarta 'gps'
+  sin exp_velocidad : F1 0.7086 (delta -0.0021) logloss 0.9301
+VARIABLES FINALES CLASIFICACION (46): ['k', 'h', 'target_pt', 'd_k', 'd_prev', 'd_mean', 'd_std', 'seg_dev', 'sched_gap_min', 'dep_hour', 'dow', 'sunday', 'lap', 'vid', 'is_sat', 'sched_elapsed_min', 'sched_time_j', 'tpl_dur', 'route_dist_km', 'gap_to_prev_dep_min', 'd_first', 'd_max', 'd_min', 'n_obs', 'n_missing_before', 'gap_prev', 'trend_per_cp', 'd_k_missing_prev', 'hist_d_j', 'hist_d_k', 'hist_std_j', 'hist_delta', 'dk_minus_histk', 'hist_n_j', 'lead_d_k', 'lead_gap_k', 'lead2_d_k', 'mean5_d_k', 'last_d_target', 'age_target', 'mean3_d_target', 'n_last_target', 'exp_speed_rem', 'exp_slow_rem', 'exp_speed_min_rem', 'exp_speed_next']
+
+== Pesos de clase (potencia de la frecuencia inversa) ==
+  potencia 0.0: F1 0.7064 logloss 0.9494
+  potencia 0.5: F1 0.7107 logloss 0.9280
+  potencia 1.0: F1 0.7102 logloss 0.9275
+[tuning] Reg. logistica  F1 macro validacion 0.7025 | 7 configuraciones en 22s | cw=0.0 | {'C': 0.0074593432857265485}
+[tuning] Random Forest   F1 macro validacion 0.6980 | 3 configuraciones en 24s | cw=0.0 | {'n': 230, 'depth': 21, 'leaf': 72, 'mf': 0.3144091460070617}
+[tuning] Extra Trees     F1 macro validacion 0.7073 | 6 configuraciones en 21s | cw=1.0 | {'n': 127, 'depth': 12, 'leaf': 34, 'mf': 0.6673295021425665}
+[tuning] HistGB          F1 macro validacion 0.6942 | 1 configuraciones en 62s | cw=1.0 | {'lr': 0.061053157936408836, 'n': 386, 'leaves': 191, 'mcs': 128, 'l2': 0.004207988669606638}
+[tuning] LightGBM        F1 macro validacion 0.7135 | 2 configuraciones en 48s | cw=0.0 | {'lr': 0.02097077545038924, 'n': 440, 'leaves': 215, 'mcs': 79, 'subsample': 0.5909124836035503, 'colsample': 0.5100427059120604, 'l2': 0.023021277110080198}
+[tuning] XGBoost         F1 macro validacion 0.7153 | 2 configuraciones en 34s | cw=0.0 | {'lr': 0.031194713369389154, 'n': 391, 'depth': 11, 'mcw': 22, 'subsample': 0.5909124836035503, 'colsample': 0.5100427059120604, 'l2': 0.023021277110080198}
+[tuning] CatBoost        F1 macro validacion 0.6835 | 1 configuraciones en 161s | cw=0.0 | {'lr': 0.09781801964118501, 'n': 676, 'depth': 9, 'l2': 12.374511199743695}
+[tuning] MLP             F1 macro validacion 0.6684 | 5 configuraciones en 26s | cw=0.5 | {'hl': (64, 32), 'alpha': 0.00023423849847112912, 'lr': 0.0003338655952471722, 'bs': 256, 'epochs': 15}
+
+Escalas por clase (adelantado, a tiempo, atrasado) ajustadas en validacion: {'Reg. logistica': ([1.04, 1.0, 1.04], 0.7028), 'Random Forest': ([1.69, 1.0, 1.69], 0.7122), 'Extra Trees': ([0.65, 1.0, 0.78], 0.7156), 'HistGB': ([1.39, 1.0, 4.0], 0.7028), 'LightGBM': ([1.26, 1.0, 1.86], 0.7184), 'XGBoost': ([1.39, 1.0, 1.39], 0.7192), 'CatBoost': ([0.86, 1.0, 3.63], 0.7041), 'MLP': ([0.48, 1.0, 1.04], 0.701)}
+
+===== EVALUACION FINAL EN S4 =====
+train 59,175 | test completo 18,379 | limpio 18,373 | distribucion limpia [0.23, 0.61, 0.16]
+  Reg. logistica  entrenado 2.3s | inferencia 2.8 us/muestra | F1 macro limpio 0.6636 | con escalas 0.6657
+  Random Forest   entrenado 19.9s | inferencia 8.5 us/muestra | F1 macro limpio 0.7033 | con escalas 0.7104
+  Extra Trees     entrenado 6.1s | inferencia 5.0 us/muestra | F1 macro limpio 0.6880 | con escalas 0.6898
+  HistGB          entrenado 61.2s | inferencia 44.4 us/muestra | F1 macro limpio 0.6965 | con escalas 0.6976
+  LightGBM        entrenado 19.6s | inferencia 67.9 us/muestra | F1 macro limpio 0.7052 | con escalas 0.7021
+  XGBoost         entrenado 17.3s | inferencia 17.3 us/muestra | F1 macro limpio 0.7087 | con escalas 0.7076
+  CatBoost        entrenado 118.5s | inferencia 2.4 us/muestra | F1 macro limpio 0.6837 | con escalas 0.6572
+  MLP             entrenado 8.6s | inferencia 2.8 us/muestra | F1 macro limpio 0.6599 | con escalas 0.6528
+
+--- Test limpio ---
+                                       F1_macro  Exact_balanceada   Kappa     MCC  Recall_atras  Prec_atras  Recall_adel  LogLoss  PR_AUC_atras  ECE_atras
+Ordinal acumulativo (LightGBM)           0.7126            0.6873  0.5430  0.5543        0.6539      0.6972       0.5200   0.7104        0.7300     0.0634
+Random Forest [escalas val.]             0.7104            0.7073  0.5395  0.5417        0.7024      0.6107       0.5973   0.5632        0.7345     0.0290
+XGBoost                                  0.7087            0.6821  0.5380  0.5514        0.6502      0.6942       0.5022   0.6480        0.7241     0.0517
+XGBoost [escalas val.]                   0.7076            0.6891  0.5344  0.5425        0.6741      0.6661       0.5247   0.6480        0.7241     0.0517
+LightGBM                                 0.7052            0.6826  0.5320  0.5419        0.6498      0.6714       0.5200   0.7212        0.7228     0.0666
+Random Forest                            0.7033            0.6783  0.5293  0.5416        0.6468      0.6807       0.5015   0.5632        0.7345     0.0290
+Umbrales sobre regresor (Extra Trees)    0.7025            0.6784  0.5282  0.5401        0.6488      0.6717       0.5025      NaN           NaN        NaN
+LightGBM [escalas val.]                  0.7021            0.6908  0.5262  0.5316        0.6867      0.6257       0.5398   0.7212        0.7228     0.0666
+Persistencia + delta historico           0.6981            0.6977  0.5174  0.5176        0.6631      0.6319       0.6374      NaN           NaN        NaN
+HistGB [escalas val.]                    0.6976            0.6743  0.5208  0.5331        0.6509      0.6675       0.4897   1.8940        0.7048     0.0887
+HistGB                                   0.6965            0.6664  0.5196  0.5358        0.6181      0.7005       0.4819   1.8940        0.7048     0.0887
+Extra Trees [escalas val.]               0.6898            0.6870  0.5086  0.5132        0.7078      0.5762       0.5320   0.6416        0.7272     0.0956
+Extra Trees                              0.6880            0.7043  0.5059  0.5090        0.7399      0.5231       0.6157   0.6416        0.7272     0.0956
+CatBoost                                 0.6837            0.6665  0.4971  0.5033        0.6290      0.6327       0.5233   0.7167        0.6640     0.0680
+Reg. logistica [escalas val.]            0.6657            0.6349  0.4749  0.4969        0.5875      0.6845       0.4141   0.6076        0.7341     0.0305
+Reg. logistica                           0.6636            0.6319  0.4724  0.4958        0.5806      0.6875       0.4089   0.6076        0.7341     0.0305
+MLP                                      0.6599            0.6533  0.4624  0.4662        0.6434      0.5672       0.5053   0.7610        0.6626     0.0813
+CatBoost [escalas val.]                  0.6572            0.6669  0.4560  0.4605        0.7221      0.5054       0.5134   0.7167        0.6640     0.0680
+MLP [escalas val.]                       0.6528            0.6418  0.4543  0.4636        0.6461      0.5616       0.4410   0.7610        0.6626     0.0813
+Clase historica (punto, franja, dia)     0.5820            0.5581  0.3511  0.3605        0.3788      0.4310       0.4722      NaN           NaN        NaN
+Persistencia                             0.4942            0.4969  0.2420  0.2479        0.2025      0.6843       0.6020      NaN           NaN        NaN
+Clase mas frecuente                      0.2526            0.3333  0.0000  0.0000        0.0000      0.0000       0.0000      NaN           NaN        NaN
+
+--- Test completo ---
+                                       F1_macro  Exact_balanceada   Kappa     MCC  Recall_atras  Prec_atras  Recall_adel  LogLoss  PR_AUC_atras  ECE_atras
+Ordinal acumulativo (LightGBM)           0.7125            0.6872  0.5430  0.5543        0.6533      0.6972       0.5203   0.7118        0.7294     0.0636
+Random Forest [escalas val.]             0.7103            0.7072  0.5395  0.5417        0.7016      0.6107       0.5975   0.5642        0.7339     0.0288
+XGBoost                                  0.7086            0.6820  0.5380  0.5514        0.6495      0.6942       0.5026   0.6491        0.7235     0.0518
+XGBoost [escalas val.]                   0.7075            0.6889  0.5344  0.5425        0.6734      0.6661       0.5250   0.6491        0.7235     0.0518
+LightGBM                                 0.7051            0.6825  0.5320  0.5419        0.6492      0.6714       0.5203   0.7227        0.7222     0.0668
+Random Forest                            0.7032            0.6782  0.5293  0.5416        0.6461      0.6807       0.5019   0.5642        0.7339     0.0288
+Umbrales sobre regresor (Extra Trees)    0.7024            0.6783  0.5282  0.5401        0.6482      0.6717       0.5028      NaN           NaN        NaN
+LightGBM [escalas val.]                  0.7020            0.6907  0.5262  0.5316        0.6860      0.6257       0.5402   0.7227        0.7222     0.0668
+Persistencia + delta historico           0.6980            0.6975  0.5174  0.5176        0.6625      0.6319       0.6377      NaN           NaN        NaN
+HistGB [escalas val.]                    0.6975            0.6742  0.5208  0.5331        0.6502      0.6675       0.4901   1.8957        0.7042     0.0889
+HistGB                                   0.6964            0.6663  0.5197  0.5358        0.6175      0.7005       0.4823   1.8957        0.7042     0.0889
+Extra Trees [escalas val.]               0.6898            0.6869  0.5087  0.5132        0.7071      0.5762       0.5324   0.6436        0.7266     0.0954
+Extra Trees                              0.6879            0.7041  0.5059  0.5090        0.7391      0.5231       0.6160   0.6436        0.7266     0.0954
+CatBoost                                 0.6836            0.6664  0.4971  0.5033        0.6284      0.6327       0.5236   0.7182        0.6635     0.0681
+Reg. logistica [escalas val.]            0.6656            0.6348  0.4750  0.4970        0.5869      0.6845       0.4145   0.6093        0.7335     0.0307
+Reg. logistica                           0.6636            0.6319  0.4724  0.4958        0.5800      0.6875       0.4093   0.6093        0.7335     0.0307
+MLP                                      0.6599            0.6532  0.4624  0.4663        0.6427      0.5672       0.5057   0.7630        0.6621     0.0814
+CatBoost [escalas val.]                  0.6571            0.6668  0.4561  0.4606        0.7214      0.5054       0.5137   0.7182        0.6635     0.0681
+MLP [escalas val.]                       0.6527            0.6417  0.4543  0.4637        0.6454      0.5616       0.4414   0.7630        0.6621     0.0814
+Clase historica (punto, franja, dia)     0.5820            0.5581  0.3513  0.3606        0.3784      0.4310       0.4726      NaN           NaN        NaN
+Persistencia                             0.4940            0.4968  0.2418  0.2478        0.2023      0.6843       0.6018      NaN           NaN        NaN
+Clase mas frecuente                      0.2526            0.3333  0.0000  0.0000        0.0000      0.0000       0.0000      NaN           NaN        NaN
+
+MEJOR CLASIFICADOR DIRECTO (F1 macro limpio, argmax): XGBoost
+
+===== Calibracion y decision por costos =====
+  sin calibrar             {'LogLoss': 0.6479786038398743, 'Brier': 0.370809096617874, 'ECE_atras': 0.05166296101163743, 'ECE_adel': 0.06807828405346335, 'F1_macro_argmax': 0.708697197158444}
+  temperatura (T=1.56)     {'LogLoss': 0.5796109437942505, 'Brier': 0.34954546666662445, 'ECE_atras': 0.035735256740608366, 'ECE_adel': 0.022949030921808004, 'F1_macro_argmax': 0.708697197158444}
+  isotonica                {'LogLoss': 0.5765623450279236, 'Brier': 0.3508318783790175, 'ECE_atras': 0.03512904084401788, 'ECE_adel': 0.030302475047236085, 'F1_macro_argmax': 0.7021835681457875}
+  decision por costos (probabilidades calibradas elegidas por logloss), costo medio por muestra; costos: perder un atraso = r, falsa alarma = 1, adelanto no detectado = 2
+   r=2: {'argmax sin calibrar': 0.406, 'argmax calibrado': 0.416, 'Bayes (min. costo esperado)': 0.404, "siempre 'a tiempo'": 0.78, 'recall_atras_bayes': 0.709, 'prec_atras_bayes': 0.602}
+   r=5: {'argmax sin calibrar': 0.573, 'argmax calibrado': 0.589, 'Bayes (min. costo esperado)': 0.537, "siempre 'a tiempo'": 1.259, 'recall_atras_bayes': 0.872, 'prec_atras_bayes': 0.401}
+   r=10: {'argmax sin calibrar': 0.852, 'argmax calibrado': 0.878, 'Bayes (min. costo esperado)': 0.596, "siempre 'a tiempo'": 2.057, 'recall_atras_bayes': 0.972, 'prec_atras_bayes': 0.315}
+
+IC 95% del F1 macro (bootstrap por dias): {'Reg. logistica': [0.5076, 0.7638], 'Random Forest': [0.5832, 0.7791], 'Extra Trees': [0.5911, 0.7457], 'HistGB': [0.567, 0.7771], 'LightGBM': [0.579, 0.7844], 'XGBoost': [0.5889, 0.7878], 'CatBoost': [0.5498, 0.7684], 'MLP': [0.5291, 0.7462], 'Ordinal acumulativo (LightGBM)': [0.5901, 0.7859]}
+Diferencia vs mejor (p, p_Holm): {'Reg. logistica': (0.0007, 0.0033), 'Random Forest': (0.4853, 1.0), 'Extra Trees': (0.382, 1.0), 'HistGB': (0.0003, 0.0027), 'LightGBM': (0.49, 1.0), 'CatBoost': (0.0003, 0.0027), 'MLP': (0.0003, 0.0027), 'Ordinal acumulativo (LightGBM)': (0.3887, 1.0)}
+Matriz de confusion (por fila) del mejor: [[0.502, 0.49, 0.007], [0.034, 0.894, 0.072], [0.0, 0.35, 0.65]]
+CLASIFICACION OK
+--- 11_clasificacion: OK (1202 s)
+
+=== 12_ablacion_regimen  ===
+modelo A: Extra Trees (none) | modelo B: XGBoost
+1 solo horario y estado de la vuelta   A: MAE val 136.54 (F1 135.7, F2 137.4) S4 124.8 [20 vars] | B: F1 macro val 0.7039 S4 0.6824 [20 vars]
+2 + GPS reciente                       A: MAE val 136.29 (F1 135.2, F2 137.4) S4 124.1 [30 vars] | B: F1 macro val 0.7081 S4 0.6835 [30 vars]
+3 + GPS + regimenes                    A: MAE val 135.07 (F1 133.0, F2 137.2) S4 123.9 [36 vars] | B: F1 macro val 0.7114 S4 0.6901 [36 vars]
+4 + bus anterior                       A: MAE val 132.70 (F1 131.4, F2 134.0) S4 120.9 [28 vars] | B: F1 macro val 0.7121 S4 0.6920 [28 vars]
+5 variables finales                    A: MAE val 128.50 (F1 130.8, F2 126.2) S4 116.8 [35 vars] | B: F1 macro val 0.7153 S4 0.7087 [46 vars]
+6 variables finales + regimenes        A: MAE val 127.50 (F1 128.3, F2 126.7) S4 115.6 [41 vars] | B: F1 macro val 0.7176 S4 0.7069 [52 vars]
+7 todas las variables                  A: MAE val 132.52 (F1 136.5, F2 128.5) S4 121.7 [56 vars] | B: F1 macro val 0.7155 S4 0.7070 [56 vars]
+8 todas + regimenes                    A: MAE val 131.82 (F1 134.8, F2 128.9) S4 121.6 [62 vars] | B: F1 macro val 0.7174 S4 0.7102 [62 vars]
+ABLACION OK
+--- 12_ablacion_regimen: OK (519 s)
+
+=== 13_shap reg ===
+--- 13_shap: ERROR (2157 s)

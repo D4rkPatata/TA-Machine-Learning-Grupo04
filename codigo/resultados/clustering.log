@@ -1,0 +1,160 @@
+pings en servicio: 1,573,718 | para ajuste (1-12 ene): 537,967
+celdas (espacial x sentido x franja x tipo de dia) con >=30 pings: 4,813 | celdas espaciales distintas: 283 | con velocidad libre definida: 290
+
+=== Vista A_absoluta (4,813 celdas, 40s) ===
+     vista        algoritmo  k  silhouette    DB       CH       BIC  tam_min_%
+A_absoluta          K-means  2       0.361 1.014 3567.379       NaN     40.266
+A_absoluta              GMM  2       0.386 0.974 2730.149 32122.462     20.258
+A_absoluta          K-means  3       0.350 0.957 3759.160       NaN     14.752
+A_absoluta              GMM  3       0.205 1.439 2085.020  1976.737     12.466
+A_absoluta          K-means  4       0.282 1.132 3367.612       NaN     10.846
+A_absoluta              GMM  4       0.129 1.709 1656.636  1201.786      6.524
+A_absoluta          K-means  5       0.270 1.103 3150.431       NaN      9.744
+A_absoluta              GMM  5       0.174 1.455 1829.237   184.394      4.259
+A_absoluta          K-means  6       0.266 1.073 2977.538       NaN      6.898
+A_absoluta              GMM  6       0.139 1.414 1658.675  -357.416      3.636
+A_absoluta          K-means  7       0.270 1.090 2864.193       NaN      4.384
+A_absoluta              GMM  7       0.138 1.720 1518.425  -649.498      2.535
+A_absoluta          K-means  8       0.270 1.064 2751.573       NaN      2.867
+A_absoluta              GMM  8      -0.035 2.109  870.652   346.975      2.244
+A_absoluta          K-means  9       0.268 1.057 2685.699       NaN      1.766
+A_absoluta              GMM  9       0.097 1.752 1227.506 -1037.882      2.265
+A_absoluta          K-means 10       0.282 1.045 2622.300       NaN      1.704
+A_absoluta              GMM 10       0.143 1.377 1411.958 -1299.199      2.285
+A_absoluta  HDBSCAN(mcs=30)  2       0.288 1.167 1212.321       NaN     45.543
+A_absoluta  HDBSCAN(mcs=60)  2       0.330 1.036  932.604       NaN     60.066
+A_absoluta HDBSCAN(mcs=120)  2       0.390 0.882  892.178       NaN     68.107
+A_absoluta             Ward  3       0.300 1.020 3049.574       NaN      8.435
+A_absoluta             Ward  4       0.216 1.227 2660.140       NaN      8.435
+A_absoluta             Ward  5       0.195 1.342 2452.777       NaN      8.435
+A_absoluta             Ward  6       0.202 1.253 2356.724       NaN      4.633
+A_absoluta   K-means+PCA(3)  2       0.369 0.993 3688.836       NaN     40.162
+A_absoluta   K-means+PCA(3)  3       0.360 0.930 3938.758       NaN     15.375
+A_absoluta   K-means+PCA(3)  4       0.292 1.100 3551.925       NaN     10.950
+A_absoluta   K-means+PCA(3)  5       0.282 1.071 3350.063       NaN      9.703
+A_absoluta   K-means+PCA(3)  6       0.280 1.038 3192.421       NaN      5.859
+A_absoluta   K-means+PCA(3)  7       0.284 1.052 3089.107       NaN      4.363
+A_absoluta   K-means+PCA(3)  8       0.283 1.024 2979.444       NaN      2.826
+
+=== Vista B_relativa (4,813 celdas, 39s) ===
+     vista       algoritmo  k  silhouette    DB       CH       BIC  tam_min_%
+B_relativa         K-means  2       0.368 1.078 2930.074       NaN     30.895
+B_relativa             GMM  2       0.408 1.291 1691.286 42897.520     16.393
+B_relativa         K-means  3       0.279 1.192 2541.990       NaN     13.256
+B_relativa             GMM  3       0.180 1.572 1543.210 13039.649     11.822
+B_relativa         K-means  4       0.276 1.146 2241.692       NaN     11.947
+B_relativa             GMM  4       0.117 1.851 1181.836 12519.964      3.989
+B_relativa         K-means  5       0.249 1.177 2074.060       NaN      5.070
+B_relativa             GMM  5       0.112 1.766 1038.757 12245.730      2.909
+B_relativa         K-means  6       0.239 1.250 1913.632       NaN      3.324
+B_relativa             GMM  6       0.055 1.961  875.271 12316.782      2.244
+B_relativa         K-means  7       0.218 1.226 1825.429       NaN      2.888
+B_relativa             GMM  7       0.012 1.975  838.078 12258.669      1.517
+B_relativa         K-means  8       0.227 1.220 1726.758       NaN      2.452
+B_relativa             GMM  8       0.018 2.210  776.003 11877.169      1.600
+B_relativa         K-means  9       0.220 1.197 1653.381       NaN      2.223
+B_relativa             GMM  9       0.016 2.224  762.697 11913.239      1.226
+B_relativa         K-means 10       0.227 1.138 1597.737       NaN      1.558
+B_relativa             GMM 10       0.097 1.949  889.129 11770.313      1.392
+B_relativa HDBSCAN(mcs=30)  2       0.236 1.263  526.813       NaN     63.245
+B_relativa HDBSCAN(mcs=60)  2       0.272 1.034  324.795       NaN     75.774
+B_relativa            Ward  3       0.234 1.299 2253.931       NaN     13.193
+B_relativa            Ward  4       0.182 1.540 1866.031       NaN     13.193
+B_relativa            Ward  5       0.157 1.452 1637.364       NaN      3.407
+B_relativa            Ward  6       0.160 1.420 1530.636       NaN      2.202
+B_relativa  K-means+PCA(3)  2       0.389 1.013 3179.384       NaN     30.023
+B_relativa  K-means+PCA(3)  3       0.299 1.128 2791.985       NaN     13.671
+B_relativa  K-means+PCA(3)  4       0.299 1.072 2504.969       NaN     12.009
+B_relativa  K-means+PCA(3)  5       0.272 1.106 2351.902       NaN      5.901
+B_relativa  K-means+PCA(3)  6       0.267 1.161 2195.620       NaN      3.366
+B_relativa  K-means+PCA(3)  7       0.249 1.122 2122.016       NaN      2.659
+B_relativa  K-means+PCA(3)  8       0.254 1.097 2031.855       NaN      2.597
+
+=== Estabilidad (K-means): ARI entre ajustes bootstrap (80 %) ===
+  A_absoluta k=2: ARI 0.962 +- 0.038
+  A_absoluta k=3: ARI 0.940 +- 0.045
+  A_absoluta k=4: ARI 0.814 +- 0.110
+  A_absoluta k=5: ARI 0.845 +- 0.126
+  A_absoluta k=6: ARI 0.765 +- 0.095
+  A_absoluta k=7: ARI 0.832 +- 0.130
+  A_absoluta k=8: ARI 0.710 +- 0.127
+  B_relativa k=2: ARI 0.956 +- 0.029
+  B_relativa k=3: ARI 0.950 +- 0.038
+  B_relativa k=4: ARI 0.910 +- 0.052
+  B_relativa k=5: ARI 0.896 +- 0.057
+  B_relativa k=6: ARI 0.587 +- 0.252
+  B_relativa k=7: ARI 0.766 +- 0.084
+  B_relativa k=8: ARI 0.725 +- 0.105
+
+=== Estabilidad entre periodos (celdas presentes en ambos) ===
+  A_absoluta k=3: ARI(ajuste 1-12 vs ajuste 13-26)=0.593 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.946 | celdas comunes 4,684
+  A_absoluta k=4: ARI(ajuste 1-12 vs ajuste 13-26)=0.425 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.868 | celdas comunes 4,684
+  A_absoluta k=5: ARI(ajuste 1-12 vs ajuste 13-26)=0.352 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.673 | celdas comunes 4,684
+  B_relativa k=3: ARI(ajuste 1-12 vs ajuste 13-26)=0.362 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.955 | celdas comunes 4,684
+  B_relativa k=4: ARI(ajuste 1-12 vs ajuste 13-26)=0.328 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.784 | celdas comunes 4,684
+  B_relativa k=5: ARI(ajuste 1-12 vs ajuste 13-26)=0.294 | ARI(modelo 1-12 aplicado vs ajuste 13-26)=0.869 | celdas comunes 4,684
+
+Candidatos K-means/GMM k=3..6:
+     vista algoritmo  k  silhouette    DB       CH       BIC  tam_min_%   ARI
+A_absoluta   K-means  3       0.350 0.957 3759.160       NaN     14.752 0.940
+A_absoluta       GMM  3       0.205 1.439 2085.020  1976.737     12.466   NaN
+A_absoluta   K-means  4       0.282 1.132 3367.612       NaN     10.846 0.814
+A_absoluta       GMM  4       0.129 1.709 1656.636  1201.786      6.524   NaN
+A_absoluta   K-means  5       0.270 1.103 3150.431       NaN      9.744 0.845
+A_absoluta       GMM  5       0.174 1.455 1829.237   184.394      4.259   NaN
+A_absoluta   K-means  6       0.266 1.073 2977.538       NaN      6.898 0.765
+A_absoluta       GMM  6       0.139 1.414 1658.675  -357.416      3.636   NaN
+B_relativa   K-means  3       0.279 1.192 2541.990       NaN     13.256 0.950
+B_relativa       GMM  3       0.180 1.572 1543.210 13039.649     11.822   NaN
+B_relativa   K-means  4       0.276 1.146 2241.692       NaN     11.947 0.910
+B_relativa       GMM  4       0.117 1.851 1181.836 12519.964      3.989   NaN
+B_relativa   K-means  5       0.249 1.177 2074.060       NaN      5.070 0.896
+B_relativa       GMM  5       0.112 1.766 1038.757 12245.730      2.909   NaN
+B_relativa   K-means  6       0.239 1.250 1913.632       NaN      3.324 0.587
+B_relativa       GMM  6       0.055 1.961  875.271 12316.782      2.244   NaN
+
+Seleccion: vista B_relativa, K-means, k=4 (puntaje compuesto silhouette - DB + estabilidad)
+
+Perfil de los regimenes (0 = mas congestionado):
+         celdas   pings  vel_mediana  vel_rel   p10   p90     cv  f_lento5         nombre
+regimen                                                                                  
+0           575   62688         14.0    0.600   5.4  24.3  0.505     0.095  congestionado
+1          1983  234244         24.0    0.722  12.0  35.0  0.365     0.013   intermedio 1
+2          1597  149727         29.0    0.805  19.3  37.8  0.262     0.002   intermedio 2
+3           658   45397         28.0    0.840  15.6  40.5  0.341     0.009         fluido
+
+distribucion de regimen por franja (filas = franja 2 h desde las 4 h) y tipo de dia:
+regimen      0      1      2      3
+band                               
+0        0.069  0.092  0.241  0.598
+1        0.092  0.294  0.377  0.236
+2        0.090  0.378  0.357  0.175
+3        0.124  0.396  0.326  0.155
+4        0.114  0.381  0.369  0.137
+5        0.121  0.441  0.360  0.078
+6        0.120  0.433  0.339  0.108
+7        0.166  0.570  0.255  0.009
+8        0.164  0.558  0.266  0.011
+regimen      0      1      2      3
+dt                                 
+0        0.127  0.444  0.357  0.071
+1        0.128  0.386  0.315  0.171
+2        0.089  0.379  0.301  0.231
+
+pings con regimen asignado: 92.7% (cobertura de celdas con >=30 pings en el periodo de ajuste)
+fraccion de pings en regimen congestionado por tramo (periodo de ajuste): {0: 0.013, 1: 0.044, 2: 0.102, 3: 0.19, 4: 0.243, 5: 0.023, 6: 0.059, 7: 0.34, 8: 0.025, 9: 0.052, 10: 0.317, 11: 0.163, 12: 0.199, 13: 0.041, 14: 0.057, 15: 0.106, 16: 0.148}
+
+Validacion externa (S2-S3, centrado por tramo): {'n': 28148, 'spearman_rank_vs_dd_centrado': -0.25841716495063416, 'spearman_hi_vs_dd_centrado': 0.25128614421693557, 'spearman_vel_vs_dd_centrado': -0.5129445462278188}
+aumento de retraso por quintil de congestion (0 = menos congestion...): {Interval(-0.343, -0.0556, closed='right'): {'mean': 55.3, 'count': 5810}, Interval(-0.0556, -0.0152, closed='right'): {'mean': 29.0, 'count': 5648}, Interval(-0.0152, 0.0214, closed='right'): {'mean': 17.1, 'count': 5478}, Interval(0.0214, 0.107, closed='right'): {'mean': 7.1, 'count': 5582}, Interval(0.107, 0.667, closed='right'): {'mean': -40.6, 'count': 5630}}
+R2 del aumento de retraso: solo velocidad 0.230 | velocidad + regimen 0.240 (aporte del regimen +0.0099)
+
+Vista complementaria vuelta x tramo (S1) K-means:
+ k  silhouette    DB       CH
+ 2       0.311 1.278 7623.162
+ 3       0.333 1.056 8261.320
+ 4       0.300 1.119 7544.370
+ 5       0.295 1.094 7045.040
+ 6       0.300 1.108 6852.213
+ 7       0.281 1.104 6756.442
+ 8       0.275 1.097 6423.535
+CLUSTERING OK

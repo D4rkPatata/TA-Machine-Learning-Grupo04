@@ -1,0 +1,104 @@
+== Variables (LightGBM por defecto, F1 macro medio en validacion) ==
+  TODAS (56): F1 0.7336 logloss 0.5798
+  variables de regresion (25): F1 0.7344 logloss 0.5790
+  sin calendario    : F1 0.7299 (delta -0.0037) logloss 0.5784
+  sin lap_hist      : F1 0.7343 (delta +0.0008) logloss 0.5791
+     -> se descarta 'lap_hist'
+  sin hist_pasado   : F1 0.7363 (delta +0.0019) logloss 0.5683
+     -> se descarta 'hist_pasado'
+  sin bus_anterior  : F1 0.7342 (delta -0.0021) logloss 0.5775
+  sin gps           : F1 0.7335 (delta -0.0028) logloss 0.5738
+  sin exp_velocidad : F1 0.7327 (delta -0.0036) logloss 0.5773
+VARIABLES FINALES CLASIFICACION (42): ['k', 'h', 'target_pt', 'd_k', 'd_prev', 'd_mean', 'd_std', 'seg_dev', 'sched_gap_min', 'dep_hour', 'dow', 'sunday', 'lap', 'vid', 'is_sat', 'sched_elapsed_min', 'sched_time_j', 'tpl_dur', 'route_dist_km', 'gap_to_prev_dep_min', 'lead_d_k', 'lead_gap_k', 'lead2_d_k', 'mean5_d_k', 'last_d_target', 'age_target', 'mean3_d_target', 'n_last_target', 'gps_n5', 'gps_v5', 'gps_slow5', 'gps_stop5', 'gps_v15', 'gps_slow15', 'gps_stale', 'v_rel_last_seg', 'v_rel_lap', 'gps_n_lap', 'exp_speed_rem', 'exp_slow_rem', 'exp_speed_min_rem', 'exp_speed_next']
+
+== Pesos de clase (potencia de la frecuencia inversa) ==
+  potencia 0.0: F1 0.7349 logloss 0.5650
+  potencia 0.5: F1 0.7363 logloss 0.5683
+  potencia 1.0: F1 0.7261 logloss 0.5946
+[tuning] Reg. logistica  F1 macro validacion 0.6877 | 34 configuraciones en 549s | cw=0.5 | {'C': 0.0008616458753720126}
+[tuning] Random Forest   F1 macro validacion 0.7164 | 6 configuraciones en 567s | cw=0.0 | {'n': 230, 'depth': 21, 'leaf': 72, 'mf': 0.3144091460070617}
+[tuning] Extra Trees     F1 macro validacion 0.7192 | 14 configuraciones en 543s | cw=0.0 | {'n': 167, 'depth': 28, 'leaf': 48, 'mf': 0.9345775482592212}
+[tuning] HistGB          F1 macro validacion 0.7327 | 5 configuraciones en 606s | cw=0.0 | {'lr': 0.0938393881004349, 'n': 313, 'leaves': 19, 'mcs': 195, 'l2': 2.1368329072358767}
+[tuning] LightGBM        F1 macro validacion 0.7368 | 14 configuraciones en 587s | cw=0.0 | {'lr': 0.029823141530563053, 'n': 291, 'leaves': 166, 'mcs': 63, 'subsample': 0.6348556035721261, 'colsample': 0.6702052844812476, 'l2': 0.07762387458424788}
+[tuning] XGBoost         F1 macro validacion 0.7399 | 14 configuraciones en 582s | cw=0.5 | {'lr': 0.08490542485225226, 'n': 227, 'depth': 10, 'mcw': 97, 'subsample': 0.5685421589531388, 'colsample': 0.7816427850943372, 'l2': 0.020289266209187806}
+[tuning] CatBoost        F1 macro validacion 0.7218 | 3 configuraciones en 574s | cw=0.0 | {'lr': 0.09781801964118501, 'n': 676, 'depth': 9, 'l2': 12.374511199743695}
+[tuning] MLP             F1 macro validacion 0.6800 | 28 configuraciones en 550s | cw=0.0 | {'hl': (64,), 'alpha': 1.0770615189693436e-05, 'lr': 0.0007973889471953367, 'bs': 1024, 'epochs': 15}
+
+Escalas por clase (adelantado, a tiempo, atrasado) ajustadas en validacion: {'Reg. logistica': ([1.04, 1.0, 0.95], 0.6882), 'Random Forest': ([1.53, 1.0, 1.15], 0.7329), 'Extra Trees': ([1.39, 1.0, 1.26], 0.7333), 'HistGB': ([1.15, 1.0, 1.39], 0.7348), 'LightGBM': ([1.26, 1.0, 1.39], 0.7399), 'XGBoost': ([0.86, 1.0, 0.86], 0.7412), 'CatBoost': ([1.39, 1.0, 1.53], 0.732), 'MLP': ([1.26, 1.0, 1.04], 0.7074)}
+
+===== EVALUACION FINAL EN S4 =====
+train 476,055 | test completo 148,114 | limpio 148,077 | distribucion limpia [0.221, 0.602, 0.177]
+  Reg. logistica  entrenado 14.3s | inferencia 2.1 us/muestra | F1 macro limpio 0.6904 | con escalas 0.6916
+  Random Forest   entrenado 228.2s | inferencia 5.9 us/muestra | F1 macro limpio 0.7311 | con escalas 0.7362
+  Extra Trees     entrenado 162.7s | inferencia 4.9 us/muestra | F1 macro limpio 0.7323 | con escalas 0.7361
+  HistGB          entrenado 37.5s | inferencia 12.8 us/muestra | F1 macro limpio 0.7415 | con escalas 0.7399
+  LightGBM        entrenado 33.3s | inferencia 31.0 us/muestra | F1 macro limpio 0.7438 | con escalas 0.7434
+  XGBoost         entrenado 40.0s | inferencia 8.8 us/muestra | F1 macro limpio 0.7414 | con escalas 0.7443
+  CatBoost        entrenado 454.4s | inferencia 1.9 us/muestra | F1 macro limpio 0.7408 | con escalas 0.7393
+  MLP             entrenado 31.0s | inferencia 2.3 us/muestra | F1 macro limpio 0.7131 | con escalas 0.7150
+
+--- Test limpio ---
+                                      F1_macro  Exact_balanceada   Kappa     MCC  Recall_atras  Prec_atras  Recall_adel  LogLoss  PR_AUC_atras  ECE_atras
+XGBoost [escalas val.]                  0.7443            0.7365  0.5920  0.5947        0.7646      0.7030       0.5960   0.5391        0.8145     0.0481
+LightGBM                                0.7438            0.7235  0.5926  0.5997        0.7268      0.7360       0.5603   0.5196        0.8125     0.0234
+LightGBM [escalas val.]                 0.7434            0.7354  0.5911  0.5940        0.7644      0.6998       0.5918   0.5196        0.8125     0.0234
+Ordinal acumulativo (LightGBM)          0.7424            0.7224  0.5904  0.5974        0.7288      0.7368       0.5564   0.5228        0.8120     0.0253
+HistGB                                  0.7415            0.7217  0.5889  0.5957        0.7265      0.7342       0.5576   0.5228        0.8122     0.0246
+XGBoost                                 0.7414            0.7415  0.5870  0.5883        0.7804      0.6842       0.6193   0.5391        0.8145     0.0481
+CatBoost                                0.7408            0.7194  0.5877  0.5948        0.7172      0.7434       0.5574   0.5275        0.8100     0.0241
+HistGB [escalas val.]                   0.7399            0.7312  0.5864  0.5899        0.7649      0.6947       0.5766   0.5228        0.8122     0.0246
+CatBoost [escalas val.]                 0.7393            0.7355  0.5843  0.5861        0.7677      0.6913       0.6041   0.5275        0.8100     0.0241
+Umbrales sobre regresor (CatBoost)      0.7389            0.7162  0.5852  0.5933        0.7124      0.7421       0.5492      NaN           NaN        NaN
+Random Forest [escalas val.]            0.7362            0.7210  0.5799  0.5840        0.7230      0.7231       0.5780   0.5299        0.8079     0.0216
+Extra Trees [escalas val.]              0.7361            0.7287  0.5804  0.5834        0.7616      0.6909       0.5789   0.5307        0.8025     0.0250
+Extra Trees                             0.7323            0.7102  0.5765  0.5866        0.7241      0.7268       0.5170   0.5307        0.8025     0.0250
+Random Forest                           0.7311            0.7042  0.5751  0.5875        0.7007      0.7454       0.5108   0.5299        0.8079     0.0216
+MLP [escalas val.]                      0.7150            0.6953  0.5499  0.5563        0.6803      0.7069       0.5377   0.5853        0.7828     0.0272
+MLP                                     0.7131            0.6890  0.5491  0.5593        0.6751      0.7129       0.5060   0.5853        0.7828     0.0272
+Persistencia + delta historico          0.7052            0.7009  0.5289  0.5293        0.6950      0.6844       0.6034      NaN           NaN        NaN
+Reg. logistica [escalas val.]           0.6916            0.6797  0.5149  0.5180        0.6669      0.6579       0.5385   0.6473        0.7625     0.0623
+Reg. logistica                          0.6904            0.6799  0.5141  0.5175        0.6786      0.6458       0.5285   0.6473        0.7625     0.0623
+Clase historica (punto, franja, dia)    0.6021            0.5741  0.3854  0.3985        0.4068      0.4987       0.4627      NaN           NaN        NaN
+Persistencia                            0.5069            0.5081  0.2497  0.2568        0.2475      0.7602       0.5998      NaN           NaN        NaN
+Clase mas frecuente                     0.2505            0.3333  0.0000  0.0000        0.0000      0.0000       0.0000      NaN           NaN        NaN
+
+--- Test completo ---
+                                      F1_macro  Exact_balanceada   Kappa     MCC  Recall_atras  Prec_atras  Recall_adel  LogLoss  PR_AUC_atras  ECE_atras
+XGBoost [escalas val.]                  0.7440            0.7362  0.5918  0.5944        0.7640      0.7026       0.5958   0.5400        0.8138     0.0481
+LightGBM                                0.7436            0.7232  0.5924  0.5994        0.7263      0.7356       0.5601   0.5204        0.8119     0.0236
+LightGBM [escalas val.]                 0.7431            0.7351  0.5909  0.5938        0.7639      0.6994       0.5916   0.5204        0.8119     0.0236
+Ordinal acumulativo (LightGBM)          0.7422            0.7222  0.5901  0.5971        0.7282      0.7364       0.5562   0.5237        0.8115     0.0255
+HistGB                                  0.7412            0.7214  0.5886  0.5955        0.7260      0.7338       0.5574   0.5236        0.8117     0.0248
+XGBoost                                 0.7412            0.7412  0.5867  0.5881        0.7799      0.6839       0.6191   0.5400        0.8138     0.0481
+CatBoost                                0.7406            0.7192  0.5874  0.5946        0.7167      0.7430       0.5572   0.5284        0.8094     0.0243
+HistGB [escalas val.]                   0.7397            0.7310  0.5862  0.5897        0.7644      0.6943       0.5764   0.5236        0.8117     0.0248
+CatBoost [escalas val.]                 0.7391            0.7353  0.5841  0.5859        0.7672      0.6909       0.6039   0.5284        0.8094     0.0243
+Umbrales sobre regresor (CatBoost)      0.7386            0.7160  0.5849  0.5930        0.7119      0.7417       0.5490      NaN           NaN        NaN
+Random Forest [escalas val.]            0.7360            0.7208  0.5797  0.5837        0.7225      0.7227       0.5778   0.5307        0.8072     0.0215
+Extra Trees [escalas val.]              0.7359            0.7285  0.5801  0.5831        0.7610      0.6905       0.5787   0.5317        0.8018     0.0250
+Extra Trees                             0.7321            0.7099  0.5763  0.5863        0.7236      0.7264       0.5168   0.5317        0.8018     0.0250
+Random Forest                           0.7309            0.7039  0.5748  0.5873        0.7002      0.7450       0.5107   0.5307        0.8072     0.0215
+MLP [escalas val.]                      0.7147            0.6951  0.5497  0.5560        0.6799      0.7065       0.5375   0.5861        0.7823     0.0272
+MLP                                     0.7129            0.6888  0.5488  0.5591        0.6746      0.7125       0.5058   0.5861        0.7823     0.0272
+Persistencia + delta historico          0.7050            0.7007  0.5287  0.5291        0.6945      0.6841       0.6031      NaN           NaN        NaN
+Reg. logistica [escalas val.]           0.6914            0.6795  0.5147  0.5178        0.6665      0.6575       0.5383   0.6480        0.7618     0.0623
+Reg. logistica                          0.6902            0.6797  0.5140  0.5173        0.6782      0.6454       0.5283   0.6480        0.7618     0.0623
+Clase historica (punto, franja, dia)    0.6020            0.5740  0.3852  0.3983        0.4065      0.4986       0.4625      NaN           NaN        NaN
+Persistencia                            0.5068            0.5080  0.2496  0.2567        0.2473      0.7602       0.5996      NaN           NaN        NaN
+Clase mas frecuente                     0.2504            0.3333  0.0000  0.0000        0.0000      0.0000       0.0000      NaN           NaN        NaN
+
+MEJOR CLASIFICADOR DIRECTO (F1 macro limpio, argmax): LightGBM
+
+===== Calibracion y decision por costos =====
+  sin calibrar             {'LogLoss': 0.5195760905436407, 'Brier': 0.3123170523943337, 'ECE_atras': 0.023357387142395616, 'ECE_adel': 0.010440882847858792, 'F1_macro_argmax': 0.7438065647912602}
+  temperatura (T=1.23)     {'LogLoss': 0.5206282469239638, 'Brier': 0.311705138108872, 'ECE_atras': 0.025347466983837514, 'ECE_adel': 0.016309844368859846, 'F1_macro_argmax': 0.7438065647912602}
+  isotonica                {'LogLoss': 0.5208977306259515, 'Brier': 0.31148897809245685, 'ECE_atras': 0.03236518435805837, 'ECE_adel': 0.009669408536736089, 'F1_macro_argmax': 0.7391953142547779}
+  decision por costos (probabilidades calibradas elegidas por logloss), costo medio por muestra; costos: perder un atraso = r, falsa alarma = 1, adelanto no detectado = 2
+   r=2: {'argmax sin calibrar': 0.361, 'argmax calibrado': 0.361, 'Bayes (min. costo esperado)': 0.351, "siempre 'a tiempo'": 0.796, 'recall_atras_bayes': 0.817, 'prec_atras_bayes': 0.638}
+   r=5: {'argmax sin calibrar': 0.507, 'argmax calibrado': 0.507, 'Bayes (min. costo esperado)': 0.44, "siempre 'a tiempo'": 1.329, 'recall_atras_bayes': 0.902, 'prec_atras_bayes': 0.506}
+   r=10: {'argmax sin calibrar': 0.749, 'argmax calibrado': 0.749, 'Bayes (min. costo esperado)': 0.513, "siempre 'a tiempo'": 2.215, 'recall_atras_bayes': 0.951, 'prec_atras_bayes': 0.416}
+
+IC 95% del F1 macro (bootstrap por dias): {'Reg. logistica': [0.6094, 0.7373], 'Random Forest': [0.6671, 0.7744], 'Extra Trees': [0.6693, 0.7746], 'HistGB': [0.6866, 0.778], 'LightGBM': [0.6879, 0.7801], 'XGBoost': [0.6864, 0.7783], 'CatBoost': [0.6859, 0.7786], 'MLP': [0.6415, 0.7592], 'Ordinal acumulativo (LightGBM)': [0.6867, 0.7785]}
+Diferencia vs mejor (p, p_Holm): {'Reg. logistica': (0.0003, 0.0027), 'Random Forest': (0.002, 0.01), 'Extra Trees': (0.0003, 0.0027), 'HistGB': (0.1067, 0.2133), 'XGBoost': (0.63, 0.63), 'CatBoost': (0.0327, 0.1307), 'MLP': (0.0003, 0.0027), 'Ordinal acumulativo (LightGBM)': (0.048, 0.144)}
+Matriz de confusion (por fila) del mejor: [[0.56, 0.432, 0.008], [0.043, 0.883, 0.074], [0.003, 0.27, 0.727]]
+CLASIFICACION OK

@@ -1,0 +1,184 @@
+
+=== 13_shap reg ===
+{
+ "modelo": "Extra Trees",
+ "objetivo": "none",
+ "valor_base_medio_s": 0.0,
+ "nota": "SHAP explica el residuo y - base; la prediccion final = base + residuo",
+ "importancia_shap_abs_media_s": {
+  "n_last_target": 71.999,
+  "dep_hour": 56.618,
+  "target_pt": 46.13,
+  "mean3_d_target": 44.132,
+  "dow": 41.683,
+  "last_d_target": 21.05,
+  "d_k": 16.779,
+  "exp_speed_min_rem": 14.301
+ },
+ "permutacion_delta_MAE_s": {
+  "dep_hour": 43.38937746842714,
+  "dow": 25.973857944549454,
+  "target_pt": 25.599790601040123,
+  "n_last_target": 20.72004448462101,
+  "d_k": 8.795564101920553,
+  "mean3_d_target": 8.333462871919295,
+  "exp_speed_min_rem": 5.2208750194718805,
+  "d_std": 3.5358324670705485
+ },
+ "importancia_por_grupo": {
+  "base_E2": 53.4,
+  "bus_anterior": 37.8,
+  "exp_velocidad": 6.5,
+  "gps": 2.3
+ },
+ "casos_locales": {
+  "acierto (error minimo)": {
+   "y_real": 271.0,
+   "prediccion": 271.7399407609934,
+   "base": 0.0,
+   "k": 11,
+   "h": 1,
+   "aportes_shap_s": {
+    "dep_hour": 69.7,
+    "n_last_target": 34.6,
+    "mean3_d_target": 32.0,
+    "target_pt": -30.8,
+    "d_k": 25.6,
+    "d_mean": 23.1
+   }
+  },
+  "error mediano": {
+   "y_real": -11.0,
+   "prediccion": 69.44834891311211,
+   "base": 0.0,
+   "k": 10,
+   "h": 1,
+   "aportes_shap_s": {
+    "target_pt": -39.6,
+    "n_last_target": 25.5,
+    "mean3_d_target": 24.8,
+    "d_k": -21.5,
+    "dep_hour": 19.0,
+    "last_d_target": -16.6
+   }
+  },
+  "peor error": {
+   "y_real": -17.0,
+   "prediccion": 930.3549074317494,
+   "base": 0.0,
+   "k": 5,
+   "h": 10,
+   "aportes_shap_s": {
+    "dow": 241.3,
+    "exp_speed_min_rem": 237.2,
+    "target_pt": 73.2,
+    "exp_slow_rem": 66.4,
+    "n_last_target": 43.0,
+    "h": 32.0
+   }
+  }
+ }
+}
+--- 13_shap: OK (503 s)
+
+=== 13_shap clf ===
+{
+ "modelo": "XGBoost",
+ "importancia_shap_Atrasado": {
+  "hist_d_j": 0.9871000051498413,
+  "mean3_d_target": 0.2955000102519989,
+  "sched_time_j": 0.2648000121116638,
+  "dep_hour": 0.22429999709129333,
+  "hist_delta": 0.2240000069141388,
+  "target_pt": 0.22339999675750732,
+  "dow": 0.20759999752044678,
+  "vid": 0.1932000070810318
+ },
+ "importancia_por_grupo_atrasado": {
+  "hist_pasado": 37.6,
+  "base_E2": 27.9,
+  "bus_anterior": 12.6,
+  "calendario": 12.1,
+  "lap_hist": 6.2,
+  "exp_velocidad": 3.6
+ },
+ "importancia_shap_Adelantado": {
+  "hist_d_j": 0.5921000242233276,
+  "dep_hour": 0.31439998745918274,
+  "sched_time_j": 0.2418999969959259,
+  "mean3_d_target": 0.23250000178813934,
+  "hist_delta": 0.14749999344348907,
+  "vid": 0.1469999998807907,
+  "d_k": 0.1273999959230423,
+  "hist_n_j": 0.12399999797344208
+ },
+ "permutacion_delta_F1_macro": {
+  "hist_d_j": 0.10174637151153043,
+  "dep_hour": 0.048051431398637955,
+  "sched_time_j": 0.02337012451705626,
+  "target_pt": 0.020918811704647006,
+  "d_first": 0.019892940946220145,
+  "hist_std_j": 0.01729774192195706,
+  "hist_n_j": 0.016191998997731456,
+  "vid": 0.014186666585803772
+ },
+ "casos_locales": {
+  "atraso detectado con alta confianza": {
+   "clase_real": "Atrasado",
+   "p_atrasado": 0.9983251690864563,
+   "k": 12,
+   "h": 4,
+   "aportes_shap_clase_atrasado": {
+    "hist_d_j": 1.0870000123977661,
+    "mean3_d_target": 0.6460000276565552,
+    "is_sat": 0.40299999713897705,
+    "d_k": 0.39399999380111694,
+    "hist_std_j": 0.32499998807907104,
+    "d_max": 0.27799999713897705
+   }
+  },
+  "atraso no detectado": {
+   "clase_real": "Atrasado",
+   "p_atrasado": 0.00804181955754757,
+   "k": 4,
+   "h": 5,
+   "aportes_shap_clase_atrasado": {
+    "hist_d_j": -0.859000027179718,
+    "target_pt": -0.35899999737739563,
+    "hist_delta": -0.3059999942779541,
+    "dow": -0.27000001072883606,
+    "dep_hour": -0.2639999985694885,
+    "sched_time_j": 0.1860000044107437
+   }
+  },
+  "falsa alarma": {
+   "clase_real": "A tiempo",
+   "p_atrasado": 0.9919318556785583,
+   "k": 6,
+   "h": 9,
+   "aportes_shap_clase_atrasado": {
+    "hist_d_j": 1.6390000581741333,
+    "hist_delta": 0.4410000145435333,
+    "dep_hour": 0.4020000100135803,
+    "sched_time_j": 0.3869999945163727,
+    "target_pt": 0.35499998927116394,
+    "hist_std_j": 0.34299999475479126
+   }
+  }
+ }
+}
+--- 13_shap: OK (18 s)
+
+=== 14_exportar_app  ===
+2025-01-27 17 vueltas 0.29 MB
+2025-01-28 24 vueltas 0.37 MB
+2025-01-29 27 vueltas 0.44 MB
+2025-01-30 25 vueltas 0.43 MB
+2025-01-31 25 vueltas 0.4 MB
+2025-02-01 19 vueltas 0.32 MB
+EXPORTACION OK -> D:\Analisis - IA\5. TA-Curso-ML\app\public\data
+--- 14_exportar_app: OK (42 s)
+
+=== 15_exportar_eda  ===
+eda.json: 9 KB | 9 figuras | contenidos copiados
+--- 15_exportar_eda: OK (3 s)

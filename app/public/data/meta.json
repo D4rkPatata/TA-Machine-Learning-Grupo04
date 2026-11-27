@@ -1,0 +1,30 @@
+{
+ "generado": "2026-11-27 06:46",
+ "modelo_regresion": "CatBoost",
+ "modelo_clasificacion": "LightGBM",
+ "variables_regresion": 25,
+ "k_regimenes": 4,
+ "nombres_regimenes": [
+  "congestionado",
+  "intermedio-lento",
+  "intermedio-fluido",
+  "fluido"
+ ],
+ "umbral_adelantado_s": -60.0,
+ "umbral_atraso_s": 300.0,
+ "umbral_alerta_p": 0.167,
+ "dias": [
+  "2025-01-27",
+  "2025-01-28",
+  "2025-01-29",
+  "2025-01-30",
+  "2025-01-31",
+  "2025-02-01"
+ ],
+ "metricas_test": {
+  "mae_modelo": 109.77254040903625,
+  "mae_persistencia": 201.31358337402344,
+  "mae_historica": 191.12742614746094,
+  "f1_macro": 0.7438065647912602
+ }
+}

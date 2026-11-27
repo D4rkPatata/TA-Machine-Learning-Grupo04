@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\Analisis - IA\5. TA-Curso-ML\codigo\09_shap.py", line 13, in <module>
+    task = sys.argv[1]; N = 4000
+           ~~~~~~~~^^^
+IndexError: list index out of range

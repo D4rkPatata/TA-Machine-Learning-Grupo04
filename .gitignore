@@ -1,0 +1,18 @@
+# Pedido: material que no se sube
+/docs/
+/ta-ml/
+/Dataset.zip
+
+# Entorno y artefactos generados (no deberían subirse)
+/.venv/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.wrangler/
+salidas/
+salidas_rapido/
+
+# codigo/ SÍ se sube, salvo sus artefactos pesados
+/codigo/datos/
+catboost_info/

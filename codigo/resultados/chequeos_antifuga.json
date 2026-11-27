@@ -1,0 +1,130 @@
+{
+ "F1": {
+  "train": 157784,
+  "eval": 158763,
+  "train_max_fecha": "2025-01-12",
+  "eval_min_fecha": "2025-01-13",
+  "atipicos_eval": 29
+ },
+ "F2": {
+  "train": 316518,
+  "eval": 159556,
+  "train_max_fecha": "2025-01-19",
+  "eval_min_fecha": "2025-01-20",
+  "atipicos_eval": 19
+ },
+ "FINAL": {
+  "train": 476055,
+  "eval": 148114,
+  "train_max_fecha": "2025-01-26",
+  "eval_min_fecha": "2025-01-27",
+  "atipicos_eval": 37
+ },
+ "prueba_recorte": [
+  {
+   "dia": "2025-01-15",
+   "corte_h": 9,
+   "filas_comparadas": 212792,
+   "filas_del_dia_cortado": 5040,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-15",
+   "corte_h": 13,
+   "filas_comparadas": 219434,
+   "filas_del_dia_cortado": 11682,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-15",
+   "corte_h": 17,
+   "filas_comparadas": 225495,
+   "filas_del_dia_cortado": 17743,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-22",
+   "corte_h": 9,
+   "filas_comparadas": 365530,
+   "filas_del_dia_cortado": 4759,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-22",
+   "corte_h": 13,
+   "filas_comparadas": 373012,
+   "filas_del_dia_cortado": 12241,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-22",
+   "corte_h": 17,
+   "filas_comparadas": 380275,
+   "filas_del_dia_cortado": 19504,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-29",
+   "corte_h": 9,
+   "filas_comparadas": 530532,
+   "filas_del_dia_cortado": 4841,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-29",
+   "corte_h": 13,
+   "filas_comparadas": 537377,
+   "filas_del_dia_cortado": 11686,
+   "variables_con_diferencias": {}
+  },
+  {
+   "dia": "2025-01-29",
+   "corte_h": 17,
+   "filas_comparadas": 544049,
+   "filas_del_dia_cortado": 18358,
+   "variables_con_diferencias": {}
+  }
+ ],
+ "top_corr_y": [
+  [
+   "hist_d_j",
+   0.7018898154110605
+  ],
+  [
+   "mean3_d_target",
+   0.5840620013988069
+  ],
+  [
+   "hist_delta",
+   0.5419167724136584
+  ],
+  [
+   "last_d_target",
+   0.5346120764832868
+  ],
+  [
+   "sched_time_j",
+   0.47997562907808494
+  ],
+  [
+   "dep_hour",
+   0.45007323576869085
+  ],
+  [
+   "d_k",
+   0.42158490464549897
+  ],
+  [
+   "lap",
+   0.40519141745907156
+  ],
+  [
+   "d_prev",
+   0.3745509263284013
+  ],
+  [
+   "d_mean",
+   0.3657803636382462
+  ]
+ ]
+}

@@ -1,0 +1,78 @@
+variables finales: 25 ['k', 'h', 'target_pt', 'd_k', 'd_prev', 'd_mean', 'd_std', 'sched_gap_min', 'dep_hour', 'dow', 'sunday', 'lap', 'vid', 'gps_v5', 'v_rel_lap', 'gps_n_lap', 'exp_speed_rem', 'exp_slow_rem', 'exp_speed_min_rem', 'is_sat', 'sched_elapsed_min', 'sched_time_j', 'tpl_dur', 'route_dist_km', 'gap_to_prev_dep_min'] | perdida base: L1 (MAE) | presupuesto por modelo (s): 540.0
+[tuning] Ridge          mejor MAE validacion 177.56 | 60 configuraciones en 173s | | objetivo=none | {'alpha': 3153.488184221253}
+[tuning] Random Forest  mejor MAE validacion 125.70 | 11 configuraciones en 543s | | objetivo=none | {'n': 171, 'depth': 18, 'leaf': 54, 'mf': 0.303736206404547}
+[tuning] Extra Trees    mejor MAE validacion 124.01 | 37 configuraciones en 557s | | objetivo=none | {'n': 199, 'depth': 20, 'leaf': 5, 'mf': 0.538259492413762}
+[tuning] HistGB         mejor MAE validacion 118.51 | 11 configuraciones en 570s | | objetivo=none | {'loss': 'absolute_error', 'lr': 0.038484869505163596, 'n': 655, 'leaves': 94, 'mcs': 163, 'l2': 0.25500011258184996}
+[tuning] LightGBM       mejor MAE validacion 117.34 | 33 configuraciones en 543s | | objetivo=none | {'objective': 'regression_l1', 'alpha': 156.8355515230986, 'lr': 0.036154602768930844, 'n': 283, 'leaves': 113, 'mcs': 80, 'subsample': 0.5671102745383289, 'colsample': 0.9915795005398343, 'l2': 4.602169205642127, 'l1': 0.16980179203040982}
+[tuning] XGBoost        mejor MAE validacion 117.93 | 23 configuraciones en 549s | | objetivo=none | {'objective': 'reg:absoluteerror', 'lr': 0.061709534961888864, 'n': 406, 'depth': 9, 'mcw': 78, 'subsample': 0.8786031222575305, 'colsample': 0.7241178439795536, 'l2': 0.026807915528998204}
+[tuning] CatBoost       mejor MAE validacion 121.77 | 14 configuraciones en 557s | | objetivo=none | {'loss': 'MAE', 'lr': 0.05751381759658525, 'n': 858, 'depth': 7, 'l2': 2.9546786819677258}
+[tuning] MLP            mejor MAE validacion 161.94 | 12 configuraciones en 566s | | objetivo=none | {'hl': (256, 128, 64), 'alpha': 9.404006770440843e-05, 'lr': 0.00044719472119678506, 'bs': 1024, 'epochs': 15}
+
+===== EVALUACION FINAL EN S4 =====
+train 476,055 (S1-S3, sin atipicos) | test completo 148,114 | test limpio 148,077 | atipicos 37
+  Ridge          entrenado en 2.4s | inferencia 1.3 us/muestra | MAE limpio 164.6
+  Random Forest  entrenado en 65.1s | inferencia 3.5 us/muestra | MAE limpio 114.4
+  Extra Trees    entrenado en 59.2s | inferencia 6.1 us/muestra | MAE limpio 114.8
+  HistGB         entrenado en 51.4s | inferencia 14.3 us/muestra | MAE limpio 111.1
+  LightGBM       entrenado en 8.7s | inferencia 8.1 us/muestra | MAE limpio 110.5
+  XGBoost        entrenado en 24.5s | inferencia 5.1 us/muestra | MAE limpio 113.6
+  CatBoost       entrenado en 76.3s | inferencia 0.4 us/muestra | MAE limpio 109.8
+  MLP            entrenado en 355.0s | inferencia 4.8 us/muestra | MAE limpio 128.0
+
+--- Test limpio (n=148,077) ---
+                                Modelo     MAE    RMSE    R2   MedAE  Sesgo    p60   p120             IC95_MAE_dias  t_entren_s  t_pred_us
+0                             CatBoost  109.77  167.84  0.80   73.70   9.83  42.65  68.94   [90.496925, 144.056562]       76.26       0.39
+1                             LightGBM  110.46  170.53  0.79   73.38  11.10  42.63  69.05   [90.087715, 145.379805]        8.66       8.14
+2                               HistGB  111.06  171.51  0.79   73.73  13.87  42.62  68.97    [90.816668, 145.54309]       51.39      14.28
+3                              XGBoost  113.56  173.83  0.78   75.27  25.58  41.94  67.93   [93.338519, 148.021838]       24.55       5.14
+4                        Random Forest  114.45  174.45  0.78   77.32  20.26  41.11  67.28   [93.785402, 152.147756]       65.15       3.55
+5                          Extra Trees  114.84  174.67  0.78   76.58  24.46  41.38  67.06   [94.137123, 151.295889]       59.23       6.09
+6                                  MLP  128.03  188.80  0.74   89.48  23.30  35.78  61.80  [105.593672, 166.768224]      355.04       4.84
+7       Persistencia + delta historico  132.03  191.42  0.73   92.17   8.84  35.86  59.98   [117.921581, 158.67244]        0.00       0.00
+8                                Ridge  164.62  230.10  0.62  122.07  12.81  26.27  49.27  [141.955903, 209.756542]        2.38       1.31
+9                 Media historica (E2)  191.13  282.19  0.42  121.75  18.63  26.92  49.52  [151.033987, 271.041742]        0.00       0.00
+10                        Persistencia  201.31  306.29  0.32  127.00 -93.56  26.82  48.15  [160.817196, 281.649959]        0.00       0.00
+11  Ultimo retraso conocido en destino  210.92  312.97  0.29  134.00 -78.76  25.50  46.18  [187.757641, 249.766844]        0.00       0.00
+
+--- Test completo (n=148,114) ---
+                                Modelo     MAE    RMSE    R2   MedAE  Sesgo    p60   p120             IC95_MAE_dias  t_entren_s  t_pred_us
+0                             CatBoost  111.17  191.44  0.75   73.73   9.82  42.64  68.93   [91.210351, 146.055465]       76.26       0.39
+1                             LightGBM  111.85  193.50  0.74   73.41  11.09  42.62  69.03    [90.916777, 147.54924]        8.66       8.14
+2                               HistGB  112.45  194.49  0.74   73.75  13.85  42.61  68.95   [91.355432, 147.746003]       51.39      14.28
+3                              XGBoost  114.95  196.53  0.74   75.30  25.57  41.93  67.91   [94.152367, 149.796049]       24.55       5.14
+4                        Random Forest  115.83  196.99  0.73   77.35  20.24  41.10  67.26    [94.515777, 154.11337]       65.15       3.55
+5                          Extra Trees  116.23  197.29  0.73   76.61  24.44  41.37  67.04   [94.977917, 152.954842]       59.23       6.09
+6                                  MLP  129.44  210.29  0.70   89.50  23.31  35.77  61.79   [106.55053, 168.865853]      355.04       4.84
+7       Persistencia + delta historico  133.41  211.92  0.69   92.20   8.83  35.85  59.97   [118.706152, 160.42701]        0.00       0.00
+8                                Ridge  165.98  247.08  0.58  122.10  12.84  26.27  49.26  [142.828577, 211.264596]        2.38       1.31
+9                 Media historica (E2)  192.46  296.03  0.40  121.81  18.60  26.92  49.51  [152.044552, 272.557821]        0.00       0.00
+10                        Persistencia  202.62  318.61  0.31  127.00 -93.57  26.82  48.14  [161.641463, 283.347561]        0.00       0.00
+11  Ultimo retraso conocido en destino  212.32  326.57  0.27  135.00 -78.74  25.49  46.17  [188.550823, 251.583138]        0.00       0.00
+
+MEJOR MODELO (test limpio): CatBoost
+
+Diferencia de MAE (modelo - mejor), IC95 por dias, p y p ajustado (Holm):
+  Media historica (E2)                   +81.7  [+56.2, +128.7]  p=0.0002  p_holm=0.0022
+  Persistencia                           +91.9  [+69.7, +137.8]  p=0.0002  p_holm=0.0022
+  Persistencia + delta historico         +22.2  [+14.2, +27.5]  p=0.0002  p_holm=0.0022
+  Ultimo retraso conocido en destino    +101.2  [+97.1, +105.6]  p=0.0002  p_holm=0.0022
+  Ridge                                  +54.9  [+47.4, +66.0]  p=0.0002  p_holm=0.0022
+  Random Forest                           +4.7  [+3.0, +8.0]  p=0.0002  p_holm=0.0022
+  Extra Trees                             +5.1  [+3.2, +7.6]  p=0.0002  p_holm=0.0022
+  HistGB                                  +1.3  [-0.2, +2.5]  p=0.0872  p_holm=0.1744
+  LightGBM                                +0.7  [-0.5, +1.8]  p=0.2808  p_holm=0.2808
+  XGBoost                                 +3.8  [+1.6, +5.8]  p=0.0008  p_holm=0.0024
+  MLP                                    +18.3  [+15.1, +23.2]  p=0.0002  p_holm=0.0022
+MAE por horizonte: {1: 63.0, 2: 82.0, 3: 94.0, 4: 104.0, 5: 112.0, 6: 117.0, 7: 121.0, 8: 124.0, 9: 126.0, 10: 131.0, 11: 137.0, 12: 142.0, 13: 145.0, 14: 149.0, 15: 154.0, 16: 154.0, 17: 163.0}
+MAE por punto_objetivo: {1: 24.0, 2: 46.0, 3: 52.0, 4: 60.0, 5: 83.0, 6: 72.0, 7: 91.0, 8: 92.0, 9: 86.0, 10: 80.0, 11: 97.0, 12: 120.0, 13: 122.0, 14: 120.0, 15: 147.0, 16: 130.0, 17: 151.0}
+MAE por franja_salida_h: {4: 103.0, 6: 104.0, 8: 112.0, 10: 93.0, 12: 100.0, 14: 110.0, 16: 124.0, 18: 146.0, 20: 122.0}
+MAE por dia_semana: {0: 99.0, 1: 97.0, 2: 88.0, 3: 86.0, 4: 103.0, 5: 202.0}
+MAE por vehiculo: min 81 / mediana 108 / max 149
+MAE por n_vuelta: {1: 104.0, 2: 107.0, 3: 95.0, 4: 119.0, 5: 133.0, 6: 154.0, 7: 142.0, 8: 25.0}
+
+===== Intervalos de prediccion (cuantiles 5 % y 95 %, nominal 90 %) =====
+  cuantiles crudos: cobertura 83.0% | ancho medio 381s
+  CQR (calibrado en S3): cobertura 91.1% | ancho medio 487s | ajuste q=62.8s
+  cobertura CQR por horizonte: {1: 0.964, 4: 0.917, 8: 0.891, 12: 0.882, 17: 0.885}
+  cobertura por punto objetivo: {2: 0.99, 5: 0.95, 8: 0.93, 11: 0.89, 14: 0.88, 17: 0.89}
+FASE 2 OK

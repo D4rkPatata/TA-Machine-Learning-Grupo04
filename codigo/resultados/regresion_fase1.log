@@ -1,0 +1,105 @@
+== Baselines (MAE s en validacion limpia) ==
+  Media historica (E2)                       F1=182.6 F2=197.0 media=189.8
+  Persistencia                               F1=209.6 F2=225.2 media=217.4
+  Historia solo-pasado (hist_d_j)            F1=160.7 F2=157.4 media=159.1
+  Persistencia + delta historico             F1=151.2 F2=138.8 media=145.0
+  Ultimo retraso conocido en destino         F1=220.8 F2=227.2 media=224.0
+  Prom. 0.5*persistencia + 0.5*hist          F1=164.6 F2=170.0 media=167.3
+
+== Seleccion de variables por grupo (LightGBM por defecto) ==
+  base_E2 (replica E2): {'F1': 119.3318690331349, 'F2': 127.08339707925501, 'mean': 123.20763305619495}
+    + calendario     -> 122.15 (F1 119.3, F2 125.0)
+    + lap_hist       -> 123.94 (F1 119.7, F2 128.2)
+    + hist_pasado    -> 124.50 (F1 123.1, F2 125.8)
+    + bus_anterior   -> 122.22 (F1 118.7, F2 125.7)
+    + gps            -> 121.93 (F1 118.5, F2 125.4)
+    + exp_velocidad  -> 122.35 (F1 120.1, F2 124.6)
+  -> agrega 'gps': MAE medio 121.93
+    + calendario     -> 121.52 (F1 118.0, F2 125.1)
+    + lap_hist       -> 123.04 (F1 118.6, F2 127.5)
+    + hist_pasado    -> 123.46 (F1 121.2, F2 125.7)
+    + bus_anterior   -> 121.70 (F1 117.9, F2 125.5)
+    + exp_velocidad  -> 120.86 (F1 118.6, F2 123.1)
+  -> agrega 'exp_velocidad': MAE medio 120.86
+    + calendario     -> 119.78 (F1 116.8, F2 122.8)
+    + lap_hist       -> 122.66 (F1 119.1, F2 126.3)
+    + hist_pasado    -> 123.70 (F1 122.4, F2 125.0)
+    + bus_anterior   -> 119.84 (F1 116.3, F2 123.4)
+  -> agrega 'calendario': MAE medio 119.78
+    + lap_hist       -> 121.00 (F1 118.4, F2 123.6)
+    + hist_pasado    -> 124.28 (F1 123.8, F2 124.7)
+    + bus_anterior   -> 119.83 (F1 115.9, F2 123.8)
+  parada: mejor candidato 'bus_anterior' mejora -0.05 s (<0.3)
+
+== Leave-one-group-out desde TODAS las variables ==
+  todas: 123.16
+  sin base_E2       : 131.36 (delta +8.21)
+  sin calendario    : 123.77 (delta +0.61)
+  sin lap_hist      : 121.39 (delta -1.77)
+  sin hist_pasado   : 120.68 (delta -2.48)
+  sin bus_anterior  : 123.81 (delta +0.65)
+  sin gps           : 123.46 (delta +0.31)
+  sin exp_velocidad : 122.35 (delta -0.80)
+
+Grupos elegidos: ['base_E2', 'gps', 'exp_velocidad', 'calendario'] -> 119.78  vs TODAS 123.16
+  sin vid: 120.34
+  con vid: 119.78
+
+== Poda por variable (permutacion en F2) ==
+  dep_hour               +87.61
+  target_pt              +59.13
+  is_sat                 +33.15
+  d_k                    +31.75
+  sched_time_j           +27.72
+  dow                    +16.81
+  tpl_dur                +4.46
+  sched_gap_min          +3.34
+  lap                    +2.90
+  vid                    +2.71
+  exp_speed_min_rem      +2.42
+  d_mean                 +1.94
+  route_dist_km          +1.59
+  exp_slow_rem           +1.24
+  k                      +1.03
+  sched_elapsed_min      +0.81
+  gps_n_lap              +0.63
+  sunday                 +0.54
+  v_rel_lap              +0.48
+  gap_to_prev_dep_min    +0.46
+  d_std                  +0.44
+  d_prev                 +0.29
+  gps_v5                 +0.19
+  exp_speed_rem          +0.16
+  h                      +0.16
+  seg_dev                +0.14
+  v_rel_last_seg         +0.09
+  exp_speed_next         +0.07
+  gps_n5                 +0.03
+  gps_slow5              +0.02
+  gps_stop5              -0.00
+  gps_stale              -0.00
+  gps_v15                -0.01
+  gps_slow15             -0.01
+
+variables debiles (<0.15 s): ['seg_dev', 'v_rel_last_seg', 'exp_speed_next', 'gps_n5', 'gps_slow5', 'gps_stop5', 'gps_stale', 'gps_v15', 'gps_slow15']
+  antes 119.78 (34 vars) | despues 119.19 (25 vars)
+VARIABLES FINALES (25): ['k', 'h', 'target_pt', 'd_k', 'd_prev', 'd_mean', 'd_std', 'sched_gap_min', 'dep_hour', 'dow', 'sunday', 'lap', 'vid', 'gps_v5', 'v_rel_lap', 'gps_n_lap', 'exp_speed_rem', 'exp_slow_rem', 'exp_speed_min_rem', 'is_sat', 'sched_elapsed_min', 'sched_time_j', 'tpl_dur', 'route_dist_km', 'gap_to_prev_dep_min']
+
+== Funcion de perdida (LightGBM, variables finales) ==
+  L2 (MSE)     MAE medio 119.19 (F1 116.9, F2 121.5)
+  L1 (MAE)     MAE medio 117.97 (F1 115.4, F2 120.5)
+  Huber a=60   MAE medio 120.86 (F1 117.4, F2 124.4)
+  Huber a=150  MAE medio 118.61 (F1 116.9, F2 120.3)
+  Fair         MAE medio 121.87 (F1 119.9, F2 123.8)
+  mejor perdida: L1 (MAE)
+
+== Familias de modelos (por defecto, variables finales) ==
+  Ridge          MAE F2 180.0 | entrenar 1.6s sobre 316,518 filas | predecir 1.4 us/muestra
+  Random Forest  MAE F2 124.2 | entrenar 62.9s sobre 316,518 filas | predecir 3.9 us/muestra
+  Extra Trees    MAE F2 124.2 | entrenar 37.3s sobre 316,518 filas | predecir 4.2 us/muestra
+  HistGB         MAE F2 124.6 | entrenar 12.0s sobre 316,518 filas | predecir 7.9 us/muestra
+  LightGBM       MAE F2 120.5 | entrenar 5.7s sobre 316,518 filas | predecir 5.4 us/muestra
+  XGBoost        MAE F2 123.4 | entrenar 13.9s sobre 316,518 filas | predecir 5.3 us/muestra
+  CatBoost       MAE F2 125.5 | entrenar 38.5s sobre 316,518 filas | predecir 0.5 us/muestra
+  MLP            MAE F2 144.9 | entrenar 715.2s sobre 316,518 filas | predecir 3.1 us/muestra
+FASE 1 OK

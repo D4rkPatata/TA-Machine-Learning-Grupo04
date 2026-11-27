@@ -1,0 +1,88 @@
+=== TIMES: estructura ===
+filas 4707 | nulos 0 | id duplicados 0 | (date,lap,vehicle) duplicados 0
+fechas 2025-01-06 2025-02-01 dias 27 | vehiculos 45
+vueltas por semana {'S1': 1200, 'S2': 1182, 'S3': 1192, 'S4': 1133}
+vueltas por dow {0: 694, 1: 742, 2: 756, 3: 746, 4: 741, 5: 705, 6: 323}
+lap dist {1: 1037, 2: 1016, 3: 995, 4: 949, 5: 588, 6: 108, 7: 12, 8: 2}
+vueltas por vehiculo {'count': 45.0, 'mean': 104.6, 'std': 16.0, 'min': 57.0, '25%': 99.0, '50%': 107.0, '75%': 114.0, 'max': 140.0}
+
+=== Horario programado ===
+plantillas distintas (offsets) 27
+[2989, 701, 635, 234, 31, 12] vueltas en las 6 mas comunes
+duracion programada (min) valores: {161.0: 3077, 147.0: 737, 170.0: 651, 168.0: 242}
+horario programado no monotono: 148 | tiempos reales con retroceso > 10 min: 17
+hora de salida (h) -> vueltas: {4: 104, 5: 306, 6: 386, 7: 343, 8: 313, 9: 316, 10: 318, 11: 320, 12: 293, 13: 286, 14: 308, 15: 312, 16: 315, 17: 303, 18: 268, 19: 197, 20: 19}
+separacion entre salidas programadas consecutivas (min): {'count': 4680.0, 'mean': 5.2, 'std': 1.8, 'min': 0.0, '10%': 4.0, '50%': 5.0, '90%': 7.0, 'max': 30.0}
+
+=== Faltantes (hora real 00:00:00) ===
+pasos faltantes 7746 (9.1%)
+por punto % [6.6, 5.8, 12.2, 6.0, 6.6, 6.9, 6.6, 6.3, 6.5, 6.6, 9.2, 9.1, 9.7, 9.8, 9.2, 9.2, 27.2, 10.9]
+por semana % {'S1': np.float64(9.8), 'S2': np.float64(8.1), 'S3': np.float64(8.7), 'S4': np.float64(10.1)}
+por dow % {0: np.float64(9.3), 1: np.float64(8.5), 2: np.float64(9.5), 3: np.float64(8.6), 4: np.float64(8.2), 5: np.float64(10.6), 6: np.float64(9.8)}
+por vehiculo % (min,mediana,max) 2.6 8.3 19.0 | peores: {40: 15.0, 39: 16.0, 3: 18.0, 30: 19.0}
+vueltas 100% vacias 29 | con >= 9 faltantes 380
+vueltas vacias por vehiculo {3: 4, 28: 3, 11: 2, 14: 2, 37: 2}
+faltante consecutivo (bloques): vueltas donde los faltantes son contiguos al final: 443
+faltante por hora de salida % {4: np.float64(5.5), 5: np.float64(6.2), 6: np.float64(5.1), 7: np.float64(5.1), 8: np.float64(8.0), 9: np.float64(6.7), 10: np.float64(5.9), 11: np.float64(8.2), 12: np.float64(5.5), 13: np.float64(4.7), 14: np.float64(6.2), 15: np.float64(5.8), 16: np.float64(15.4), 17: np.float64(13.0), 18: np.float64(18.7), 19: np.float64(32.0), 20: np.float64(50.3)}
+retraso medio previo cuando el siguiente falta vs no falta: 702.0 73.0
+
+=== Retraso (s) ===
+n observados 76980 | |d|>3600: 156 | |d|>1800: 254 | |d|>600: 6572
+percentiles 0.1/1/5/25/50/75/95/99/99.9: [-1426.0, -931.0, -321.0, -75.0, 19.0, 156.0, 617.0, 1215.0, 27806.0]
+por punto: media/mediana/p5/p95/std (sin atipicos >3600)
+          0      1      2      3      4      5      6      7      8      9      10     11     12      13     14      15     16      17
+media  -55.0 -105.0  -83.0  -10.0  -21.0   68.0   26.0   87.0   52.0   18.0   29.0   49.0   75.0   264.0  137.0   187.0  159.0   174.0
+med    -46.0  -97.0  -84.0  -13.0  -20.0   74.0   33.0  100.0   43.0    8.0   26.0   17.0   33.0   217.0   89.0   118.0  135.0   132.0
+p5    -181.0 -233.0 -213.0 -176.0 -320.0 -537.0 -588.0 -523.0 -427.0 -521.0 -517.0 -363.0 -504.0  -504.0 -582.0  -690.0 -840.0  -798.0
+p95     66.0   14.0   52.0  178.0  235.0  467.0  418.0  493.0  493.0  441.0  403.0  599.0  738.0  1055.0  932.0  1034.0  865.0  1012.0
+std    120.0  115.0   84.0  109.0  164.0  265.0  263.0  274.0  265.0  268.0  266.0  297.0  363.0   418.0  416.0   496.0  445.0   507.0
+atipicos |d|>3600: vueltas afectadas 60 | por vehiculo: {22: 87, 44: 12, 25: 7, 20: 6, 39: 5, 5: 3} | por fecha: {'01-17': 19, '01-06': 13, '01-13': 11, '01-14': 9, '01-08': 8}
+signo de atipicos (+ atraso / - adelanto): 135 21 | por punto: {0: 1, 1: 2, 9: 1, 10: 19, 11: 10, 12: 7, 13: 8, 14: 15, 15: 30, 16: 17, 17: 46}
+atipicos por vuelta: puntos consecutivos con |d|>3600 (mediana): 1.0
+vehiculos con mayor retraso medio (sin atipicos): {22: {'mean': 81.0, 'count': 103}, 5: {'mean': 88.0, 'count': 104}, 15: {'mean': 89.0, 'count': 104}, 32: {'mean': 111.0, 'count': 114}, 1: {'mean': 127.0, 'count': 56}}
+vehiculos con menor retraso medio: {8: {'mean': -41.0, 'count': 86}, 30: {'mean': -4.0, 'count': 110}, 14: {'mean': 3.0, 'count': 124}}
+clases (adel/a tiempo/atras): [0.285, 0.58, 0.136]
+clases por semana: {'S1': [0.295, 0.566, 0.139], 'S2': [0.289, 0.578, 0.134], 'S3': [0.272, 0.579, 0.149], 'S4': [0.283, 0.598, 0.12]}
+retraso medio por semana y punto (k=0,5,10,17):
+       S1     S2     S3     S4
+0   -61.0  -56.0  -50.0  -52.0
+5    90.0   58.0   74.0   50.0
+10   25.0   19.0   52.0   19.0
+17  178.0  164.0  217.0  133.0
+
+eta^2 (varianza del retraso explicada por factor, sobre pasos observados sin atipicos):
+  k      0.086
+  vid    0.008
+  dow    0.088
+  dep_h  0.261
+  lap    0.153
+  date   0.095
+  k*dep_h 0.484
+  k*dep_h*dow 0.709
+corr puntos consecutivos: [np.float64(0.98), np.float64(0.46), np.float64(0.51), np.float64(0.7), np.float64(0.76), np.float64(1.0), np.float64(0.95), np.float64(0.94), np.float64(0.9), np.float64(0.92), np.float64(0.86), np.float64(0.91), np.float64(0.95), np.float64(1.0), np.float64(0.91), np.float64(0.99), np.float64(0.98)]
+corr punto0-punto17: -0.077
+corr retraso del bus anterior (cualquier vehiculo) en el mismo punto [todos, gap<15min, mediana gap min]: {2: (np.float64(0.265), np.float64(0.264), np.float64(5.2)), 8: (np.float64(0.779), np.float64(0.793), np.float64(5.4)), 12: (np.float64(0.787), np.float64(0.789), np.float64(5.4)), 16: (np.float64(0.867), np.float64(0.875), np.float64(5.4))}
+
+=== MONITORING ===
+filas 1630431 | nulos 0 | id dup 0
+duplicados exactos (fecha,hora,vehiculo,posicion): 6690 | (fecha,hora,vehiculo) con posicion distinta: 93
+               count     mean     std     min    0.1%      1%      50%      99%    99.9%      max
+latitude   1630431.0  -13.537   0.011 -13.727 -13.560 -13.555  -13.535  -13.521  -13.520  -13.326
+longitude  1630431.0  -71.939   0.044 -72.224 -71.991 -71.991  -71.951  -71.856  -71.847  -71.751
+speed      1630431.0   24.995  11.458   0.000   0.000   2.000   24.000   54.000   65.000  107.000
+bearing    1630431.0  183.731  98.590   0.000   0.000   9.000  186.000  346.000  357.000  359.000
+lap        1630431.0    2.810   1.489   0.000   0.000   0.000    3.000    6.000    7.000    8.000
+speed==0: % 0.58 | speed>70: 419 | speed>100: 3
+pings fuera de la caja de la ciudad: 115 (0.01%) | por vehiculo: {28: 94, 17: 16, 12: 3, 14: 2}
+lap=0 (fuera de servicio): 47921 | velocidad media lap0 vs resto: 27.1 24.9
+intervalo entre pings (s):  {'count': 1630386.0, 'mean': 73.1, 'std': 1732.1, 'min': 0.0, '1%': 12.0, '5%': 12.0, '50%': 25.0, '95%': 91.0, '99%': 211.0, 'max': 910162.0}
+huecos >5 min: 12028 | >30 min: 3737 | >2 h: 1502
+velocidad implicita km/h p50/p95/p99/p99.9: [20.4, 43.4, 53.4, 1298.9] | saltos >150 km/h: 2872
+corr(velocidad reportada, implicita) con dt<60s: 0.652 | media implicita vs reportada: 23.7 26.1
+pings por hora: {0: 335, 1: 306, 2: 246, 3: 230, 4: 9951, 5: 54148, 6: 89480, 7: 100971, 8: 110535, 9: 110709, 10: 104198, 11: 105136, 12: 106182, 13: 105300, 14: 102590, 15: 103020, 16: 104412, 17: 102196, 18: 99065, 19: 93105, 20: 70882, 21: 41084, 22: 14229, 23: 2121}
+velocidad media por hora: {0: 5.6, 1: 1.2, 2: 0.7, 3: 5.3, 4: 30.9, 5: 29.2, 6: 26.7, 7: 25.4, 8: 25.0, 9: 25.3, 10: 25.2, 11: 25.2, 12: 25.2, 13: 25.2, 14: 25.0, 15: 24.8, 16: 24.7, 17: 24.4, 18: 23.4, 19: 23.1, 20: 23.3, 21: 24.8, 22: 25.5, 23: 22.3}
+pings por fecha (min/mediana/max): [17141.0, 54390.5, 59351.0] | 01-ene: 17141
+vehiculos activos por dia (mediana): 41.0
+direccion (rumbo) -> velocidad media por octante: {0: 20.9, 1: 26.3, 2: 27.6, 3: 18.0, 4: 20.4, 5: 26.3, 6: 26.2, 7: 18.7}
+lap de Monitoring vs Times: vueltas Monitoring (veh,fecha,lap>0): 5382 | Times: 4707
+llaves (vehiculo,fecha,lap) de Times presentes en Monitoring: 99.9 %

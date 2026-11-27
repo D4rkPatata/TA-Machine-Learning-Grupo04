@@ -1,0 +1,6 @@
+salidas/
+salidas_rapido/
+datos_originales/
+__pycache__/
+*.pyc
+catboost_info/

@@ -1,0 +1,113 @@
+{
+ "Reg. logistica": {
+  "params": {
+   "C": 0.0008616458753720126
+  },
+  "cw": 0.5,
+  "val_F1_medio": 0.687742315095863,
+  "n_trials": 34,
+  "tiempo_tuning_s": 548.8128995895386,
+  "sub_train_frac": 1.0
+ },
+ "Random Forest": {
+  "params": {
+   "n": 230,
+   "depth": 21,
+   "leaf": 72,
+   "mf": 0.3144091460070617
+  },
+  "cw": 0.0,
+  "val_F1_medio": 0.7164206268855768,
+  "n_trials": 6,
+  "tiempo_tuning_s": 566.7101080417633,
+  "sub_train_frac": 0.5
+ },
+ "Extra Trees": {
+  "params": {
+   "n": 167,
+   "depth": 28,
+   "leaf": 48,
+   "mf": 0.9345775482592212
+  },
+  "cw": 0.0,
+  "val_F1_medio": 0.7192143329180702,
+  "n_trials": 14,
+  "tiempo_tuning_s": 543.3658859729767,
+  "sub_train_frac": 0.5
+ },
+ "HistGB": {
+  "params": {
+   "lr": 0.0938393881004349,
+   "n": 313,
+   "leaves": 19,
+   "mcs": 195,
+   "l2": 2.1368329072358767
+  },
+  "cw": 0.0,
+  "val_F1_medio": 0.7327266967425716,
+  "n_trials": 5,
+  "tiempo_tuning_s": 606.0517284870148,
+  "sub_train_frac": 1.0
+ },
+ "LightGBM": {
+  "params": {
+   "lr": 0.029823141530563053,
+   "n": 291,
+   "leaves": 166,
+   "mcs": 63,
+   "subsample": 0.6348556035721261,
+   "colsample": 0.6702052844812476,
+   "l2": 0.07762387458424788
+  },
+  "cw": 0.0,
+  "val_F1_medio": 0.7368437013476338,
+  "n_trials": 14,
+  "tiempo_tuning_s": 587.3102023601532,
+  "sub_train_frac": 1.0
+ },
+ "XGBoost": {
+  "params": {
+   "lr": 0.08490542485225226,
+   "n": 227,
+   "depth": 10,
+   "mcw": 97,
+   "subsample": 0.5685421589531388,
+   "colsample": 0.7816427850943372,
+   "l2": 0.020289266209187806
+  },
+  "cw": 0.5,
+  "val_F1_medio": 0.7399389897219504,
+  "n_trials": 14,
+  "tiempo_tuning_s": 582.4168179035187,
+  "sub_train_frac": 1.0
+ },
+ "CatBoost": {
+  "params": {
+   "lr": 0.09781801964118501,
+   "n": 676,
+   "depth": 9,
+   "l2": 12.374511199743695
+  },
+  "cw": 0.0,
+  "val_F1_medio": 0.7218337954191991,
+  "n_trials": 3,
+  "tiempo_tuning_s": 573.9453055858612,
+  "sub_train_frac": 0.6
+ },
+ "MLP": {
+  "params": {
+   "hl": [
+    64
+   ],
+   "alpha": 1.0770615189693436e-05,
+   "lr": 0.0007973889471953367,
+   "bs": 1024,
+   "epochs": 15
+  },
+  "cw": 0.0,
+  "val_F1_medio": 0.6799529860965476,
+  "n_trials": 28,
+  "tiempo_tuning_s": 549.6785478591919,
+  "sub_train_frac": 0.2
+ }
+}

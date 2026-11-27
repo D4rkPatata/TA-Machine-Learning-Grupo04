@@ -1,0 +1,113 @@
+{
+ "modelo": "CatBoost",
+ "objetivo": "none",
+ "valor_base_medio_s": 0.0,
+ "nota": "SHAP explica el residuo y - base; la prediccion final = base + residuo",
+ "importancia_shap_abs_media_s": {
+  "target_pt": 69.537,
+  "dep_hour": 64.756,
+  "sched_time_j": 59.172,
+  "d_k": 46.091,
+  "dow": 43.744,
+  "is_sat": 40.14,
+  "tpl_dur": 25.399,
+  "exp_slow_rem": 22.993,
+  "vid": 12.684,
+  "exp_speed_min_rem": 11.498,
+  "route_dist_km": 10.092,
+  "sched_gap_min": 6.809,
+  "d_mean": 6.572,
+  "sched_elapsed_min": 5.834,
+  "lap": 4.221,
+  "gap_to_prev_dep_min": 3.776,
+  "d_std": 3.721,
+  "exp_speed_rem": 3.679,
+  "v_rel_lap": 3.598,
+  "gps_v5": 2.506,
+  "k": 2.496,
+  "gps_n_lap": 1.645,
+  "d_prev": 1.116,
+  "sunday": 0.892,
+  "h": 0.684
+ },
+ "permutacion_delta_MAE_s": {
+  "dep_hour": 61.67846863611883,
+  "sched_time_j": 58.256546956479504,
+  "target_pt": 48.49439705034036,
+  "d_k": 31.767539968995948,
+  "is_sat": 18.946736884883947,
+  "dow": 15.745692035235663,
+  "tpl_dur": 10.07245769387734,
+  "route_dist_km": 3.1936130203311137,
+  "vid": 2.938259483500284,
+  "sched_gap_min": 2.853815189921496,
+  "exp_speed_min_rem": 2.1958150739245923,
+  "sched_elapsed_min": 1.8064234549198612,
+  "d_mean": 1.0872623479579648,
+  "d_std": 1.008398290403311,
+  "exp_slow_rem": 0.8929529701909852,
+  "lap": 0.7594320363102961,
+  "k": 0.43506706234299014,
+  "exp_speed_rem": 0.30603964714796444,
+  "h": 0.18911151529472647,
+  "gps_v5": 0.1691512086394198,
+  "gps_n_lap": 0.04290181246044256,
+  "d_prev": 0.042359298161201764,
+  "sunday": 0.0,
+  "gap_to_prev_dep_min": -0.018981571200446485,
+  "v_rel_lap": -0.09047851004003367
+ },
+ "importancia_por_grupo": {
+  "base_E2": 58.0,
+  "calendario": 31.8,
+  "exp_velocidad": 8.4,
+  "gps": 1.7
+ },
+ "casos_locales": {
+  "acierto (error minimo)": {
+   "y_real": 40.0,
+   "prediccion": 39.913346387234114,
+   "base": 0.0,
+   "k": 3,
+   "h": 7,
+   "aportes_shap_s": {
+    "target_pt": -60.5,
+    "dep_hour": 37.2,
+    "dow": -31.6,
+    "is_sat": -16.7,
+    "exp_slow_rem": -15.7,
+    "vid": 10.9
+   }
+  },
+  "error mediano": {
+   "y_real": -1161.0,
+   "prediccion": -1234.8325978275739,
+   "base": 0.0,
+   "k": 5,
+   "h": 11,
+   "aportes_shap_s": {
+    "dep_hour": -618.0,
+    "sched_time_j": -141.3,
+    "d_k": -140.3,
+    "tpl_dur": -139.7,
+    "dow": -95.2,
+    "target_pt": -49.2
+   }
+  },
+  "peor error": {
+   "y_real": 2349.0,
+   "prediccion": 1.0091995837950876,
+   "base": 0.0,
+   "k": 2,
+   "h": 7,
+   "aportes_shap_s": {
+    "sched_time_j": 106.8,
+    "target_pt": -106.8,
+    "dow": -56.3,
+    "dep_hour": 53.3,
+    "d_k": -35.3,
+    "vid": -32.8
+   }
+  }
+ }
+}

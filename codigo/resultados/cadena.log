@@ -1,0 +1,15 @@
+01:01:24 inicio 06b_regresion_objetivo.py
+01:02:32 fin 06b_regresion_objetivo.py (codigo 0)
+01:02:32 inicio 07_regresion_fase2.py
+01:03:11 inicio 07_regresion_fase2.py
+02:22:50 fin 07_regresion_fase2.py (codigo 0)
+02:22:50 inicio 08_clasificacion.py
+04:26:13 fin 08_clasificacion.py (codigo 0)
+04:26:13 CADENA COMPLETA (07_regresion_fase2.py 08_clasificacion.py)
+04:26:19 inicio 12_ablacion_regimen.py
+05:01:16 fin 12_ablacion_regimen.py (codigo 0)
+05:01:16 inicio 09_shap.py
+05:01:23 fin 09_shap.py (codigo 0)
+05:01:23 inicio 13_exportar_app.py
+05:04:37 fin 13_exportar_app.py (codigo 0)
+05:04:37 CADENA COMPLETA (12_ablacion_regimen.py 09_shap.py 13_exportar_app.py)

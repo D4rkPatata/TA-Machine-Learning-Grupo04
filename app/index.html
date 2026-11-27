@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Puntualidad de buses de Cusco · simulador y exploración</title>
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <h1>Puntualidad de buses · Cusco</h1>
+      <nav id="tabs">
+        <button data-view="sim" class="active">Simulador</button>
+        <button data-view="eda">Exploración de datos</button>
+      </nav>
+      <div id="sim-controls"></div>
+    </header>
+    <div id="view-sim">
+      <main>
+        <section id="mapwrap">
+          <div id="map"></div>
+          <div id="legend">
+            <h4>Leyenda</h4>
+            <p><b>Buses</b> (color según el riesgo de llegar atrasado al próximo punto de control)</p>
+            <p><i class="dot" style="background:#888"></i> sin predicción todavía &nbsp; <i class="dot" style="background:#2ca25f"></i> riesgo bajo &nbsp; <i class="dot" style="background:#fdae61"></i> riesgo medio &nbsp; <i class="dot" style="background:#de2d26"></i> alerta</p>
+            <p><b>Ruta</b> (congestión habitual del tramo a esta hora)</p>
+            <p><i class="bar" style="background:#d73027"></i> muy congestionado &nbsp; <i class="bar" style="background:#fdae61"></i> congestionado &nbsp; <i class="bar" style="background:#a6d96a"></i> algo lento &nbsp; <i class="bar" style="background:#1a9850"></i> fluido</p>
+            <p class="small muted">Se mide con la fracción de lecturas GPS lentas que suele haber en ese tramo, a esta hora y tipo de día (&gt; 30 %, 15–30 %, 5–15 %, &lt; 5 %).</p>
+            <p><i class="dot ring"></i> punto de control (pasa el mouse para ver su número)</p>
+          </div>
+        </section>
+        <aside id="side">
+          <details id="guide" class="card-guide" open>
+            <summary>¿Cómo leer esta pantalla?</summary>
+            <ol>
+              <li>Pulsa <b>Play</b>: se reproduce un día real de la semana de prueba (datos que el modelo no vio al entrenar).</li>
+              <li>Cada círculo del mapa es un <b>bus</b>. Su color indica el riesgo de que llegue con más de 5 min de atraso al próximo punto de control.</li>
+              <li>Haz <b>clic en un bus</b> para ver qué predijo el modelo para los puntos que le faltan y, cuando llegue, qué pasó de verdad.</li>
+              <li>El panel <b>«¿Qué tan bien acierta?»</b> compara el modelo con una regla simple (repetir el retraso actual): mientras más abajo la línea verde, mejor.</li>
+              <li><b>Retraso</b> = hora real − hora programada. Positivo = atrasado, negativo = adelantado. Adelantado: más de 1 min antes; atrasado: más de 5 min tarde.</li>
+            </ol>
+          </details>
+          <div id="panel-bus"></div>
+          <div id="panel-eval"></div>
+          <div id="panel-alerts"></div>
+        </aside>
+      </main>
+      <footer id="timeline"></footer>
+    </div>
+    <div id="view-eda" hidden></div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

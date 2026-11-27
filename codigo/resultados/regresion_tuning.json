@@ -1,0 +1,121 @@
+{
+ "Ridge": {
+  "params": {
+   "alpha": 3153.488184221253
+  },
+  "tt": "none",
+  "val_MAE_medio": 177.56452839952027,
+  "n_trials": 60,
+  "tiempo_tuning_s": 172.54761600494385,
+  "sub_train_frac": 1.0
+ },
+ "Random Forest": {
+  "params": {
+   "n": 171,
+   "depth": 18,
+   "leaf": 54,
+   "mf": 0.303736206404547
+  },
+  "tt": "none",
+  "val_MAE_medio": 125.69779808825663,
+  "n_trials": 11,
+  "tiempo_tuning_s": 542.818109035492,
+  "sub_train_frac": 0.5
+ },
+ "Extra Trees": {
+  "params": {
+   "n": 199,
+   "depth": 20,
+   "leaf": 5,
+   "mf": 0.538259492413762
+  },
+  "tt": "none",
+  "val_MAE_medio": 124.00851250363536,
+  "n_trials": 37,
+  "tiempo_tuning_s": 557.087304353714,
+  "sub_train_frac": 0.5
+ },
+ "HistGB": {
+  "params": {
+   "loss": "absolute_error",
+   "lr": 0.038484869505163596,
+   "n": 655,
+   "leaves": 94,
+   "mcs": 163,
+   "l2": 0.25500011258184996
+  },
+  "tt": "none",
+  "val_MAE_medio": 118.50683736088314,
+  "n_trials": 11,
+  "tiempo_tuning_s": 570.2628569602966,
+  "sub_train_frac": 1.0
+ },
+ "LightGBM": {
+  "params": {
+   "objective": "regression_l1",
+   "alpha": 156.8355515230986,
+   "lr": 0.036154602768930844,
+   "n": 283,
+   "leaves": 113,
+   "mcs": 80,
+   "subsample": 0.5671102745383289,
+   "colsample": 0.9915795005398343,
+   "l2": 4.602169205642127,
+   "l1": 0.16980179203040982
+  },
+  "tt": "none",
+  "val_MAE_medio": 117.33724340492014,
+  "n_trials": 33,
+  "tiempo_tuning_s": 543.3369283676147,
+  "sub_train_frac": 1.0
+ },
+ "XGBoost": {
+  "params": {
+   "objective": "reg:absoluteerror",
+   "lr": 0.061709534961888864,
+   "n": 406,
+   "depth": 9,
+   "mcw": 78,
+   "subsample": 0.8786031222575305,
+   "colsample": 0.7241178439795536,
+   "l2": 0.026807915528998204
+  },
+  "tt": "none",
+  "val_MAE_medio": 117.93129660675436,
+  "n_trials": 23,
+  "tiempo_tuning_s": 549.3534507751465,
+  "sub_train_frac": 1.0
+ },
+ "CatBoost": {
+  "params": {
+   "loss": "MAE",
+   "lr": 0.05751381759658525,
+   "n": 858,
+   "depth": 7,
+   "l2": 2.9546786819677258
+  },
+  "tt": "none",
+  "val_MAE_medio": 121.76840771727491,
+  "n_trials": 14,
+  "tiempo_tuning_s": 556.8004198074341,
+  "sub_train_frac": 0.6
+ },
+ "MLP": {
+  "params": {
+   "hl": [
+    256,
+    128,
+    64
+   ],
+   "alpha": 9.404006770440843e-05,
+   "lr": 0.00044719472119678506,
+   "bs": 1024,
+   "epochs": 15
+  },
+  "tt": "none",
+  "val_MAE_medio": 161.9443578190965,
+  "n_trials": 12,
+  "tiempo_tuning_s": 565.7162246704102,
+  "sub_train_frac": 0.2
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "times_filas_inicial": 4707,
+ "vueltas_horario_desordenado_(corregidas_ordenando)": 148,
+ "pasos_sin_registro_00:00:00": 7746,
+ "pasos_con_retroceso_>10min(a NaN)": 120,
+ "vueltas_con_retroceso": 30,
+ "cruces_de_medianoche_corregidos": 0,
+ "atipicos_|retraso|>3600s": 36,
+ "vueltas_con_atipicos": 30,
+ "vueltas_100%_sin_dato_(se_eliminan)": 36,
+ "times_filas_final": 4671,
+ "pasos_observados_final": 76852,
+ "faltantes_final_%": 8.59,
+ "pings_inicial": 1630431,
+ "pings_tras_duplicados_exactos": 1623741,
+ "pings_tras_duplicados_misma_hora_distinta_pos": 1623648,
+ "pings_fuera_de_la_ciudad": 114,
+ "pings_velocidad>100": 3,
+ "pings_pico_gps(salto>150km/h_de_ida_y_vuelta)": 1859,
+ "pings_final": 1621672,
+ "pings_fuera_de_servicio_lap0_(se_marcan)": 47918
+}
